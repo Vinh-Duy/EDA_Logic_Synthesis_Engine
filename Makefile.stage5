@@ -1,0 +1,20 @@
+include Makefile.stage4
+.DEFAULT_GOAL := stage5
+TRIAL = stage5/trial.cpp stage4/optimizer.cpp src/hashed_aig.cpp src/raw_circuit.cpp
+.PHONY: stage5 stage5-sanitize acceptance-stage5a
+stage5: stage4 $(BUILD)/aig-trial
+stage5-sanitize: stage4-sanitize $(BUILD)/aig-trial-san
+$(BUILD)/aig-trial: $(TRIAL) $(CORE) $(HASH) stage4/optimizer.hpp Makefile.stage5
+	mkdir -p "$(@D)"
+	$(CXX) $(COMMON) -Istage4 $(CXXFLAGS) $(TRIAL) $(LDFLAGS) -o "$@"
+$(BUILD)/aig-trial-san: $(TRIAL) $(CORE) $(HASH) stage4/optimizer.hpp Makefile.stage5
+	mkdir -p "$(@D)"
+	$(CXX) $(COMMON) -Istage4 $(SANITIZERS) $(TRIAL) $(LDFLAGS) -o "$@"
+acceptance-stage5a:
+	$(PYTHON) -B -m stage5.accept_a --parent "$(BUILD)"
+
+.PHONY: acceptance-stage5b acceptance-stage5
+acceptance-stage5b:
+	$(PYTHON) -B -m stage5.accept_b --parent "$(BUILD)"
+acceptance-stage5:
+	$(PYTHON) -B -m stage5.accept --parent "$(BUILD)"

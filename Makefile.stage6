@@ -1,0 +1,7 @@
+include Makefile.stage5
+.DEFAULT_GOAL := stage6
+.PHONY: stage6 stage6-sanitize acceptance-stage6
+stage6: stage5
+stage6-sanitize: stage5-sanitize
+acceptance-stage6:
+	$(PYTHON) -B -m stage6.accept --parent "$(BUILD)"

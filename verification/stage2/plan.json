@@ -1,0 +1,7 @@
+{
+  "gates": ["integrity-before", "predecessor-acceptance", "native", "asan-ubsan", "exact-artifacts", "mutation-controls", "integrity-after"],
+  "unit": ["source map, normalized keys and raw preservation", "independent per-node references, reachability and depths", "independent lifetime and live/dead merge", "deep dead cone and constant-only output depth"],
+  "cli": ["directed-rows-and-bytes", "alternate-numbering", "publication-and-invalid-id", "seed-17", "seed-71", "seed-113", "seed-179", "seed-223", "seed-257", "seed-313", "seed-383", "seed-431", "seed-487", "seed-541", "seed-599", "seed-613", "seed-641", "seed-677", "caps-chain", "caps-repeated", "shared-hub"],
+  "oracle": {"baseline":"EQUIVALENT","sharing":"EQUIVALENT","constants":"EQUIVALENT","wide":"EQUIVALENT","original":"EQUIVALENT","miss-commutativity":"EQUIVALENT","strip-key-phase":"NON_EQUIVALENT","lose-output-phase":"NON_EQUIVALENT","wrong-reuse":"NON_EQUIVALENT"},
+  "controls": ["force-collision", "miss-commutativity", "strip-key-phase", "lose-output-phase", "wrong-reuse", "collapse-repeated-pins"]
+}

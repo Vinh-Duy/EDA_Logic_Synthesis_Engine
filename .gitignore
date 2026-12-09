@@ -1,0 +1,25 @@
+# Build products and verification output
+/build/
+*.o
+*.obj
+*.dSYM/
+__pycache__/
+*.py[cod]
+
+# Local desktop and editor settings
+.DS_Store
+/.vscode/
+/.idea/
+*.swp
+
+# Local credentials and benchmark authorizations
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+stage8-owner.json
+stage8-replacement-owner.json
+
+# Historical run records, archives and host-specific evidence
+/docs/stage*/evidence/

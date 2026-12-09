@@ -65,7 +65,7 @@ These observations come from deterministic qualification fixtures. The [balance 
 
 ## Getting started
 
-The native build requires Make and a C++17 compiler. The drivers and focused tests use Python 3.10 or newer and the standard library. The qualification host used macOS 13.7.8 on x86-64, Apple Clang 14.0.3, GNU Make 3.81 and Python 3.10.11. The external verification tools on that host were YoWASP Yosys 0.71 (`b4c586fd3`) and Z3 5.4.2.
+The native build requires Make and a C++17 compiler. The drivers and focused tests use Python 3.10 or newer and the standard library. The public workflow was tested on macOS 13.7.8 (x86-64) with Apple Clang 14.0.3, GNU Make 3.81 and Python 3.10.11.
 
 Build the three native executables, inspect and evaluate a fixture, then generate B1 and B2 diagnostic artifacts.
 
@@ -100,20 +100,38 @@ print("All 16 output vectors agree.")
 PY
 ```
 
-### Verified workflows on the qualification host
+### Verified workflows from a checkout
 
-These unscored commands require the complete local evidence package and exact solver installation. The verifier checks the original host-bound qualification record and rejects an arbitrary Yosys installation. A checkout of this source subset supports the native commands above. The full historical acceptance targets also depend on the retained local evidence.
+The public verification profile uses an existing YoWASP Yosys 0.71 installation (revision `b4c586fd3`) with its WASM module and compatible warm cache. Put `yowasp-yosys` on `PATH`, set `YOSYS` to its launcher, or pass `--yosys` before the subcommand. This profile was tested with YoWASP runtime 1.96 and Wasmtime 47.0.1. Native Yosys and other solver versions are outside this profile. For an optional Z3 cross-check, set `Z3` to an existing executable before running `qualify`, or pass `qualify --z3 PATH`. The cross-check was tested with Z3 5.4.2.
+
+Each invocation runs real SAT and UNSAT controls on four-output fixtures, audits positional mapping and checks the SAT witness through native replay and exhaustive evaluation. It fingerprints the selected launcher, interpreter, runtime components, WASM and cache alongside the native reader. `qualify` records the local tool identities and test evidence. Use the public entry point for the commands below. The historical entry points and acceptance targets continue to use the frozen research configuration and local evidence.
 
 ```sh
-python3 -B -m equivalence.verify \
-  docs/stage0/feasibility/original.aag docs/stage0/feasibility/equivalent.aag \
-  --evidence "$run_dir"
-
-python3 -B -m stage6.optimize b5 "$fixture" "$run_dir/b5.aag" \
-  --build build --evidence "$run_dir"
+python3 -B -m equivalence.portable qualify
+feasibility=docs/stage0/feasibility
+python3 -B -m equivalence.portable verify "$feasibility/original.aag" "$feasibility/equivalent.aag"
 ```
 
-The verifier exits with 0 for equivalent artifacts, 1 for a replayed difference and 2 for incompatible, inconclusive or operational outcomes.
+The next commands use the baseline fixture for B2 and B5 and the qualification fixtures for B3 and B4. Use a fresh `run_dir` for each run because publication requires a new output path.
+
+```sh
+python3 -B - "$run_dir" <<'PY'
+from pathlib import Path
+import sys
+from equivalence.qualification.fixtures import aag
+
+folder = Path(sys.argv[1])
+(folder / "chain4.aag").write_bytes(aag(4, [(2, 4), (10, 6), (12, 8)], [14]))
+(folder / "factor.aag").write_bytes(aag(3, [(2, 4), (2, 6), (9, 11)], [13]))
+PY
+
+python3 -B -m equivalence.portable optimize b2 "$fixture" "$run_dir/b2-verified.aag"
+python3 -B -m equivalence.portable optimize b3 "$run_dir/chain4.aag" "$run_dir/b3-verified.aag"
+python3 -B -m equivalence.portable optimize b4 "$run_dir/factor.aag" "$run_dir/b4-verified.aag"
+python3 -B -m equivalence.portable optimize b5 "$fixture" "$run_dir/b5-verified.aag"
+```
+
+The verifier exits with 0 for equivalent artifacts, 1 for a replayed difference and 2 for incompatible, inconclusive or operational outcomes. Each optimization command publishes only after verification of the exact candidate. Qualification and solver evidence goes to `build/portable-verification/` by default and can include local paths.
 
 ## Repository structure
 

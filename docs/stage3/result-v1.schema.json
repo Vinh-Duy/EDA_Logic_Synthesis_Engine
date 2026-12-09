@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exact-artifact combinational equivalence result v1",
+  "type": "object",
+  "required": ["schema","backend","status","reason","request_id","operands","compared_outputs","evidence","config"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const":"eda.combinational-equivalence/1"},
+    "backend": {"const":"yosys"},
+    "status": {"enum":["EQUIVALENT","NON_EQUIVALENT","INTERFACE_MISMATCH","INVALID_INPUT","UNSUPPORTED","UNKNOWN","TIMEOUT","ERROR","SKIPPED","NOT_RUN"]},
+    "reason": {"type":"string"},
+    "request_id": {"type":"string","pattern":"^[0-9a-f]{32}$"},
+    "evidence": {"type":["string","null"]},
+    "config": {
+      "type":"object","required":["solver_timeout_s","startup_grace_s","stream_limit","netlist_file_limit","profile"],
+      "properties":{"solver_timeout_s":{"type":"integer"},"startup_grace_s":{"const":20},"stream_limit":{"const":2097152},"netlist_file_limit":{"const":25165824},"profile":{"const":"stage1-dense-ascii-v1"}}
+    },
+    "operands": {"type":"object","additionalProperties":false,"properties":{"original.aag":{"$ref":"#/$defs/operand"},"candidate.aag":{"$ref":"#/$defs/operand"}}},
+    "compared_outputs":{"type":"integer","minimum":0,"maximum":4096},
+    "required_outputs":{"type":"integer","minimum":1,"maximum":4096},
+    "tools":{"type":"object","additionalProperties":{"type":"object","required":["path","sha256"],"properties":{"path":{"type":"string"},"sha256":{"$ref":"#/$defs/digest"}}}},
+    "version":{"type":"string"},
+    "mapping_sha256":{"$ref":"#/$defs/digest"},
+    "files":{"type":"object","additionalProperties":{"$ref":"#/$defs/digest"}},
+    "counterexample":{"type":"object","required":["assignment","original","candidate","differing_outputs","status"],"properties":{
+      "assignment":{"type":"string","pattern":"^[01]*$"},"original":{"type":"string","pattern":"^[01]+$"},"candidate":{"type":"string","pattern":"^[01]+$"},
+      "differing_outputs":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"integer","minimum":0,"maximum":4095}},"status":{"const":"REPLAYED"}
+    }}
+  },
+  "$defs":{
+    "digest":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "operand":{"type":"object","required":["path","sha256","bytes"],"properties":{
+      "path":{"type":"string"},"sha256":{"$ref":"#/$defs/digest"},"bytes":{"type":"integer","minimum":0,"maximum":8388608},
+      "shape":{"type":"object","required":["inputs","outputs","ands","reachable_ands"],"additionalProperties":{"type":"integer","minimum":0}}
+    }}
+  },
+  "allOf":[
+    {"if":{"properties":{"status":{"enum":["EQUIVALENT","NON_EQUIVALENT"]}}},"then":{
+      "required":["tools","version","mapping_sha256","required_outputs","files"],
+      "properties":{"evidence":{"type":"string"},"compared_outputs":{"minimum":1},
+        "operands":{"required":["original.aag","candidate.aag"],"additionalProperties":{"required":["shape"]}},
+        "files":{"required":["original.aag","candidate.aag","check.ys","import.json","miter.json","mapping.json","yosys.process.json","version.process.json"]}}
+    }},
+    {"if":{"properties":{"status":{"const":"NON_EQUIVALENT"}}},"then":{
+      "required":["counterexample"],"properties":{"files":{"required":["model.json","yosys-replay-original.aag.process.json","yosys-replay-candidate.aag.process.json"]}}
+    }},
+    {"if":{"properties":{"status":{"const":"EQUIVALENT"}}},"then":{"not":{"required":["counterexample"]}}}
+  ]
+}

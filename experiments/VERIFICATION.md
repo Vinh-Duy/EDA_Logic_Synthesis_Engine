@@ -1,0 +1,10 @@
+# Exact-artifact verification
+
+1. **Bind the operands.** The verifier snapshots the original and candidate AAG bytes, records their SHA-256 digests, checks the supported combinational profile and validates equal input and output widths. Each input position is shared across operands and each output position is compared in order, including repeated slots.
+2. **Test for any difference.** The Yosys SAT miter matches positional ports and ORs the mismatch signals over all output slots. The verifier audits the imported interface and complete mismatch trigger before interpreting the solver result. UNSAT for the asserted trigger classifies the pair as equivalent under the qualified solver and encoding.
+3. **Replay a difference.** On SAT, extract the input assignment and run the native evaluator on both snapshots. A non-equivalent verdict requires a reproduced output difference. Tool errors, timeouts, inconsistent evidence and incompatible interfaces prevent publication.
+4. **Publish the verified bytes.** The drivers check that the operands and sealed candidate still match the verified bytes, then publish atomically to a fresh output path. The qualified research runner also records and persists a dispatch halt for integrity or semantic incidents across restarts.
+
+The primary workflow verified all **342** scored artifacts, covering **10,098** output slots across their miters. Seven predeclared default B5 observations also agreed with a separate Z3 Boolean miter. All 45 observations with at most ten inputs agreed under exhaustive evaluation, covering 12,672 assignments across those comparisons. Secondary checks apply only to these stated subsets.
+
+The package provides verdicts and structural results. Proof transcripts and independently checked UNSAT certificates are absent from the public package. Equivalence applies to each exact operand pair and depends on the parser, encoding and qualified solver. Optimizer correctness in general is outside that guarantee. See the [verifier implementation](../equivalence/verify.py), [miter construction](../equivalence/yosys.py) and [result schema](../docs/stage3/result-v1.schema.json).

@@ -1,12 +1,62 @@
 # EDA Logic Synthesis Engine
 
-Technology-independent Boolean network optimization with SAT-based equivalence verification.
+A C++17 and Python engine for technology-independent optimization of combinational logic. It reads a restricted ASCII AIGER profile and represents circuits as And-Inverter Graphs (AIGs), with two-input AND nodes and complemented edges. The engine combines structural hashing, Boolean simplification, balancing and bounded cut rewriting with SAT-based equivalence checks on the exact emitted artifacts.
 
-The engine reads combinational circuits in a restricted ASCII AIGER format and applies deterministic passes to reduce reachable AND count or output depth while preserving the Boolean function. Logic synthesis uses such transformations to simplify digital circuits before mapping them to a technology library. An And-Inverter Graph (AIG) represents logic with two-input AND nodes and complemented edges. Its compact representation makes sharing explicit and provides a uniform target for rewriting. The verified drivers compare the exact input and output artifacts before releasing an optimized circuit.
+- **342/342 scored observations verified** across **38 circuits in seven generated benchmark families**. Every observation completed on its first attempt, with zero failures, retries, interruptions or incidents.
+- **B3 produced the lowest summed maximum depth**, and **B4 produced the lowest reachable AND count** under both protocols.
+- **900 retained three-input replacement programs** cover all **256** three-input Boolean functions in separate library qualification.
 
-- **342/342** scored observations verified on **38 circuits across seven families**.
-- **4,900** audited candidate evaluations and **149** accepted transformations across both protocols.
-- **256** three-input Boolean functions covered by **900** retained replacement programs in separate library qualification.
+[Experimental results](#experimental-results) · [Architecture](#architecture) · [Getting started](#getting-started) · [Reproduce the analysis](#reproduce-the-analysis)
+
+## Experimental results
+
+### Benchmark design
+
+The evaluation used fixed circuits from seven generated families with separate development and evaluation instances. Each circuit ran six default configurations (**228 observations**) and three advanced configurations with a matched eight-candidate ceiling (**114 observations**). The default ceiling was 64 for B3–B5. A common ceiling caps the number of candidate evaluations. Actual evaluations, reconstruction credits and CPU time can differ.
+
+Advanced search starts from compact B2 and admits up to **512 graph units**, counting primary inputs, output slots and compact ANDs. The two above-ceiling circuits, `bank-513` and `bank-601`, returned their verified B2 result in every advanced configuration and remain in all full-dataset totals. [Benchmark protocol](experiments/PROTOCOL.md) · [Scored observations](experiments/results/observations.csv)
+
+### Structural results across all 38 circuits
+
+| Strategy | Default reachable ANDs | Default summed max depth | Matched reachable ANDs | Matched summed max depth |
+| --- | ---: | ---: | ---: | ---: |
+| B0 · Raw baseline | 4,030 | 1,716 | — | — |
+| B1 · Structural hashing | 3,954 | 1,716 | — | — |
+| B2 · Simplification and compaction | 3,929 | 1,706 | — | — |
+| B3 · Balancing | 3,927 | **1,484** | 3,929 | **1,503** |
+| B4 · Cut rewriting | **3,858** | 1,698 | **3,910** | 1,702 |
+| B5 · Combined search | 3,860 | 1,513 | 3,911 | 1,516 |
+
+Summed maximum depth adds each circuit's maximum output depth. Pooled reductions divide the total change by the total baseline, weighting circuits by their baseline values. Reachable ANDs and depth measure AIG structure before mapping. Physical chip area, timing, power and PPA require technology mapping and implementation.
+
+```mermaid
+xychart-beta
+    title "Default protocol across 38 circuits"
+    x-axis ["B0", "B1", "B2", "B3", "B4", "B5"]
+    y-axis "Summed maximum output depth (AND levels)" 0 --> 1800
+    bar [1716, 1716, 1706, 1484, 1698, 1513]
+```
+
+### Strategy trade-offs
+
+- **B3** reduced summed maximum depth by **13.01%** relative to compact B2 in the default protocol. The depth gains came from skew trees and reconvergent DAGs.
+- **B4** removed **71 reachable ANDs** relative to default B2, a **1.81% pooled reduction**.
+- **B5** removed **69 reachable ANDs** across **12 circuits** (**1.76% pooled**) and improved maximum depth on **11 circuits** (**11.31% lower summed maximum depth**) relative to default B2. The median per-circuit change was zero for both endpoints.
+
+B5 never used fewer reachable ANDs than B4 and had worse maximum depth than B3 on five reconvergent DAGs in each protocol. Balancing changes which cuts rewriting can see, and the two search mechanisms compete for one budget.
+
+| B5 versus B4 | Endpoint | Wins | Ties | Losses |
+| --- | --- | ---: | ---: | ---: |
+| Default | Reachable ANDs | 0 | 36 | 2 |
+| Default | Maximum depth | 9 | 28 | 1 |
+| Matched eight-candidate ceiling | Reachable ANDs | 0 | 37 | 1 |
+| Matched eight-candidate ceiling | Maximum depth | 10 | 28 | 0 |
+
+Each comparison pairs the same 38 circuits. A win means B5 achieved a lower value on that endpoint. [Per-circuit comparisons](experiments/results/paired-circuits.csv) · [Comparison strata](experiments/results/comparison-strata.csv)
+
+### Search work and runtime
+
+The advanced configurations recorded **4,900 candidate evaluations**, **4,885,434 reconstruction credits**, and **149 accepted transformations**. Credits account for reconstruction work under the qualified search budget. The sequential campaign took approximately **77 minutes and 58 seconds** from admission of the first observation to the final ledger commit. Primary verification consumed **2,946.39 of 3,194.76 seconds** of worker flow time (**92.23%**). The campaign span includes runner work outside the worker flow. Timing is descriptive, with one observation per circuit and configuration on a single host. [Measurement boundaries](experiments/PROTOCOL.md#timing-boundaries)
 
 ## Architecture
 
@@ -27,9 +77,9 @@ flowchart TD
     B --> C
     W --> C
     T --> C
-    A --> V["Independent equivalence check"]
+    A --> V["Exact-artifact Yosys SAT miter"]
     C --> V
-    V -->|Equivalent| P["Publish verified optimized artifact"]
+    V -->|Equivalent| P["Publish verified artifact"]
     V -->|Other outcome| X["Reject publication"]
 ```
 
@@ -41,48 +91,22 @@ flowchart TD
 | B1 | Structural hashing | Interns ANDs by their canonically ordered, polarity-aware fanins. |
 | B2 | Fundamental optimization | Applies constant, identity, idempotence and complement rules, then removes unreachable ANDs. |
 | B3 | Algebraic balancing | Reassociates eligible AND cones, joining earlier-arriving leaves first. |
-| B4 | Bounded cut rewriting | Matches truth tables for cuts of up to three leaves to a locally generated replacement library. |
+| B4 | Bounded cut rewriting | Matches truth tables for cuts of up to three leaves to a bounded Shannon-derived replacement library. |
 | B5 | Combined search | Alternates balancing and rewriting on one incumbent under shared limits. |
 
-B3–B5 independently construct the same compact B2 starting point. A trial is priced on the reachable circuit across all outputs, so existing shared logic can change its cost. No accepted move increases any output depth. A balance move strictly reduces total output depth with no increase in reachable AND count. A rewrite strictly reduces reachable AND count. The bounded search can return the unchanged incumbent.
+B3–B5 independently construct the same compact B2 starting point. A trial is evaluated on the reachable graph across all outputs, so sharing affects the cost of a replacement. No accepted move increases any output depth. A balance move strictly reduces total output depth with no increase in reachable AND count. A rewrite strictly reduces reachable AND count. The bounded search can return the unchanged incumbent.
 
-## Experimental evaluation
+## Formal verification and audit
 
-The evaluation ran six default arms per circuit (228 observations) and three advanced arms per circuit with an eight-trial matched candidate ceiling (114 observations). The default advanced arms could evaluate up to 64 candidates. Both protocols include the two circuits above 512 compact B2 units, where the advanced arms returned verified B2. See the [benchmark protocol](experiments/PROTOCOL.md) and [scored export](experiments/results/observations.csv).
+The verifier snapshots the original and candidate AAG bytes and binds their identities by SHA-256. It checks the interface and audits a Yosys SAT miter that shares inputs by position and asserts a mismatch over all ordered outputs. On SAT, the native evaluator independently replays the witness on both snapshots. UNSAT establishes equivalence for that pair under the qualified Yosys/MiniSAT encoding and toolchain assumptions. The verified drivers publish only the checked bytes to a fresh path and block publication on an inconclusive result or error.
 
-| Arm | Default reachable ANDs | Default summed max depth | Matched reachable ANDs | Matched summed max depth |
-| --- | ---: | ---: | ---: | ---: |
-| B0 | 4,030 | 1,716 | — | — |
-| B1 | 3,954 | 1,716 | — | — |
-| B2 | 3,929 | 1,706 | — | — |
-| B3 | 3,927 | 1,484 | 3,929 | 1,503 |
-| B4 | 3,858 | 1,698 | 3,910 | 1,702 |
-| B5 | 3,860 | 1,513 | 3,911 | 1,516 |
-
-Summed maximum depth adds the maximum output depth of each circuit. Against default B2, B3 reduced this sum by **13.01%**, and B5 reduced it by **11.31%**. B5 also removed **69 reachable ANDs** (**1.76% pooled**) across 12 circuits and improved maximum depth on 11. The full-dataset median change was zero for both endpoints. These pooled percentages divide total reductions by total baseline counts. Averaging each circuit's percentage would give the circuits equal weight.
-
-![Default and matched-ceiling structural results](experiments/figures/structural-results.svg)
-
-B4 had the lowest reachable AND total under both protocols. B5 never beat B4 on reachable ANDs, and its depth losses against B3 included five reconvergent DAGs in each protocol. B5 versus B4 gave the following paired outcomes over 38 circuits per row.
-
-| Protocol | Endpoint | Wins | Ties | Losses |
-| --- | --- | ---: | ---: | ---: |
-| Default | Reachable ANDs | 0 | 36 | 2 |
-| Default | Maximum depth | 9 | 28 | 1 |
-| Matched ceiling | Reachable ANDs | 0 | 37 | 1 |
-| Matched ceiling | Maximum depth | 10 | 28 | 0 |
-
-See the [structural trade-off](experiments/figures/structural-tradeoffs.svg), [paired outcomes](experiments/figures/b5-paired-outcomes.svg) and [eligible-only comparisons](experiments/results/comparison-strata.csv). Reachable AND count and output depth measure graph structure before technology mapping.
-
-## Formal verification
-
-The verifier snapshots the original and candidate, checks the supported interface and builds a Yosys SAT miter over all ordered outputs. SAT produces an input assignment for independent replay with the native evaluator. UNSAT establishes equivalence under the qualified Yosys/MiniSAT encoding and toolchain assumptions. The optimizer publishes only the exact verified bytes to a fresh path.
-
-The primary workflow verified all 342 scored artifacts. Seven predeclared Z3 cross-checks and 45 exhaustive comparisons agreed with their primary verdicts. Equivalence applies to the specific operand pairs. The public evidence includes no independently checked UNSAT certificates. See the [verification methodology](experiments/VERIFICATION.md) and [result schema](docs/stage3/result-v1.schema.json).
+- **Primary verification** covered all **342** scored artifacts and **10,098** audited output slots.
+- **Secondary checks** agreed with the primary verdicts on **seven** predeclared default B5 Z3 Boolean miters and **45** exhaustive comparisons covering **12,672** evaluated assignments.
+- **Stage 9 technical review** audited **21,322 sealed evidence files** and reported **zero critical, high or medium findings**. The review was model-assisted. [Verification methodology](experiments/VERIFICATION.md) · [Result schema](docs/stage3/result-v1.schema.json)
 
 ## Getting started
 
-The native build requires Make and a C++17 compiler. The drivers and focused tests use Python 3.10 or newer and the standard library. The public workflow was tested on macOS 13.7.8 (x86-64) with Apple Clang 14.0.3, GNU Make 3.81 and Python 3.10.11.
+The native build requires Make and a C++17 compiler. The drivers and focused tests use Python 3.10 or newer and the standard library. The public workflow was qualified on one macOS 13.7.8 (x86-64) host with Apple Clang 14.0.3, GNU Make 3.81 and Python 3.10.11.
 
 Build the three native executables, inspect and evaluate a fixture, then generate B1 and B2 diagnostic artifacts.
 
@@ -121,7 +145,7 @@ PY
 
 The public verification profile uses an existing YoWASP Yosys 0.71 installation (revision `b4c586fd3`) with its WASM module and compatible warm cache. Put `yowasp-yosys` on `PATH`, set `YOSYS` to its launcher, or pass `--yosys` before the subcommand. This profile was tested with YoWASP runtime 1.96 and Wasmtime 47.0.1. Native Yosys and other solver versions are outside this profile. For an optional Z3 cross-check, set `Z3` to an existing executable before running `qualify`, or pass `qualify --z3 PATH`. The cross-check was tested with Z3 5.4.2.
 
-Each invocation runs real SAT and UNSAT controls on four-output fixtures, audits positional mapping and checks the SAT witness through native replay and exhaustive evaluation. It fingerprints the selected launcher, interpreter, runtime components, WASM and cache alongside the native reader. `qualify` records the local tool identities and test evidence. Use the public entry point for the commands below. The historical entry points and acceptance targets continue to use the frozen research configuration and local evidence.
+Each invocation runs real SAT and UNSAT controls on four-output fixtures, audits positional mapping and checks the SAT witness through native replay and exhaustive evaluation. It fingerprints the selected launcher, interpreter, runtime components, WASM and cache alongside the native reader. `qualify` records the local tool identities and test evidence. Use the public entry point below from a checkout.
 
 ```sh
 python3 -B -m equivalence.portable qualify
@@ -155,17 +179,14 @@ python3 -B -m equivalence.portable optimize b5 "$fixture" "$run_dir/b5-verified.
 
 The verifier exits with 0 for equivalent artifacts, 1 for a replayed difference and 2 for incompatible, inconclusive or operational outcomes. Each optimization command publishes only after verification of the exact candidate. Qualification and solver evidence goes to `build/portable-verification/` by default and can include local paths.
 
-## Reproduce experimental analysis
+## Reproduce the analysis
 
-From the repository root, regenerate the experimental tables and figures from the published data using Python 3.10 or newer.
+Run from the repository root with Python 3.10 or newer. The public package contains the evaluated input bytes and sanitized scored observations. This command rebuilds the numerical tables from recorded observations. [Reproduction guide and checksums](experiments/README.md)
 
 ```sh
 out=$(mktemp -d)
 python3 -B experiments/reproduce_tables.py --output "$out/tables"
-python3 -B experiments/render_figures.py --tables "$out/tables" --output "$out/figures"
 ```
-
-The package contains the exact evaluated input circuits and sanitized scored observations. The original host-bound execution and raw proof archive are retained privately. This workflow reads recorded observations. See the [reproduction guide and checksums](experiments/README.md).
 
 ## Repository structure
 
@@ -183,11 +204,12 @@ docs/stage0/    Feasibility examples and their drivers
 docs/stage3/    Equivalence result schema
 ```
 
-## Project status and limitations
+## Scope and limitations
 
-Implementation, experimental evaluation and model-assisted final technical review are complete within the documented scope. Public workflow qualification used one macOS x86-64 host with the YoWASP profile above. EXT remains `NOT_QUALIFIED`, so the study includes no external optimization baseline.
-
-The engine accepts dense, topologically numbered combinational ASCII AIGER with up to 4,096 inputs, 4,096 outputs and 65,536 AND definitions within an 8 MiB file limit. Latches, symbols, comments and binary AIGER are outside the parser profile. Advanced search is capped at 512 units, counting inputs, outputs and compact B2 ANDs. The [threats to validity](experiments/LIMITATIONS.md) cover workload selection, bounded search, timing and verification assumptions.
+- **Workload.** The experimental unit is one of 38 generated circuits. Related families and deliberately favorable design cases limit generalization.
+- **Input and search scope.** The engine supports dense, topologically numbered combinational ASCII AIGER, with up to 4,096 inputs, 4,096 outputs, 65,536 AND definitions and an 8 MiB file limit. Latches, symbols, comments and binary AIGER are outside this profile. Bounded three-leaf rewriting and the 512-unit search ceiling limit the available moves.
+- **Equivalence scope.** The guarantee applies to each checked artifact pair. The public package includes verdicts and structural results. Raw proof evidence stays private, and independently checked UNSAT certificates are unavailable.
+- **External comparison.** EXT remains `NOT_QUALIFIED` and was excluded. The study has no scored ABC or Yosys optimization baseline. The portable verification profile was tested on the single host and toolchain described above. [Threats to validity](experiments/LIMITATIONS.md)
 
 ## References
 

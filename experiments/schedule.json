@@ -1,0 +1,2738 @@
+[
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "dag-40",
+    "input": "9f4c3d55f25ce274f5dee32f20ed85489f4598e65ec9f366ebaf170f37160268",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "dag-40",
+    "input": "9f4c3d55f25ce274f5dee32f20ed85489f4598e65ec9f366ebaf170f37160268",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "dag-40",
+    "input": "9f4c3d55f25ce274f5dee32f20ed85489f4598e65ec9f366ebaf170f37160268",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "dag-40",
+    "input": "9f4c3d55f25ce274f5dee32f20ed85489f4598e65ec9f366ebaf170f37160268",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "dag-40",
+    "input": "9f4c3d55f25ce274f5dee32f20ed85489f4598e65ec9f366ebaf170f37160268",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "dag-40",
+    "input": "9f4c3d55f25ce274f5dee32f20ed85489f4598e65ec9f366ebaf170f37160268",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "dag-40",
+    "input": "9f4c3d55f25ce274f5dee32f20ed85489f4598e65ec9f366ebaf170f37160268",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "dag-40",
+    "input": "9f4c3d55f25ce274f5dee32f20ed85489f4598e65ec9f366ebaf170f37160268",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "dag-40",
+    "input": "9f4c3d55f25ce274f5dee32f20ed85489f4598e65ec9f366ebaf170f37160268",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "dag-320",
+    "input": "bf97921142eee3bc1f3d7f1d0197f355ae1de197ed1d3198194a57947fa755bb",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "dag-320",
+    "input": "bf97921142eee3bc1f3d7f1d0197f355ae1de197ed1d3198194a57947fa755bb",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "dag-320",
+    "input": "bf97921142eee3bc1f3d7f1d0197f355ae1de197ed1d3198194a57947fa755bb",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "dag-320",
+    "input": "bf97921142eee3bc1f3d7f1d0197f355ae1de197ed1d3198194a57947fa755bb",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "dag-320",
+    "input": "bf97921142eee3bc1f3d7f1d0197f355ae1de197ed1d3198194a57947fa755bb",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "dag-320",
+    "input": "bf97921142eee3bc1f3d7f1d0197f355ae1de197ed1d3198194a57947fa755bb",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "dag-320",
+    "input": "bf97921142eee3bc1f3d7f1d0197f355ae1de197ed1d3198194a57947fa755bb",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "dag-320",
+    "input": "bf97921142eee3bc1f3d7f1d0197f355ae1de197ed1d3198194a57947fa755bb",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "dag-320",
+    "input": "bf97921142eee3bc1f3d7f1d0197f355ae1de197ed1d3198194a57947fa755bb",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "tree-27",
+    "input": "027e51f5de2ae84703b99e387049d55fc5bcc15d13d8b4504f4c96edefb666f8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "tree-27",
+    "input": "027e51f5de2ae84703b99e387049d55fc5bcc15d13d8b4504f4c96edefb666f8",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "tree-27",
+    "input": "027e51f5de2ae84703b99e387049d55fc5bcc15d13d8b4504f4c96edefb666f8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "tree-27",
+    "input": "027e51f5de2ae84703b99e387049d55fc5bcc15d13d8b4504f4c96edefb666f8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "tree-27",
+    "input": "027e51f5de2ae84703b99e387049d55fc5bcc15d13d8b4504f4c96edefb666f8",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "tree-27",
+    "input": "027e51f5de2ae84703b99e387049d55fc5bcc15d13d8b4504f4c96edefb666f8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "tree-27",
+    "input": "027e51f5de2ae84703b99e387049d55fc5bcc15d13d8b4504f4c96edefb666f8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "tree-27",
+    "input": "027e51f5de2ae84703b99e387049d55fc5bcc15d13d8b4504f4c96edefb666f8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "tree-27",
+    "input": "027e51f5de2ae84703b99e387049d55fc5bcc15d13d8b4504f4c96edefb666f8",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "skew-12",
+    "input": "60381fa56b786429c3306620169540ef3fcee7cfa66543978e605fb4c2c3d6e2",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "skew-12",
+    "input": "60381fa56b786429c3306620169540ef3fcee7cfa66543978e605fb4c2c3d6e2",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "skew-12",
+    "input": "60381fa56b786429c3306620169540ef3fcee7cfa66543978e605fb4c2c3d6e2",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "skew-12",
+    "input": "60381fa56b786429c3306620169540ef3fcee7cfa66543978e605fb4c2c3d6e2",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "skew-12",
+    "input": "60381fa56b786429c3306620169540ef3fcee7cfa66543978e605fb4c2c3d6e2",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "skew-12",
+    "input": "60381fa56b786429c3306620169540ef3fcee7cfa66543978e605fb4c2c3d6e2",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "skew-12",
+    "input": "60381fa56b786429c3306620169540ef3fcee7cfa66543978e605fb4c2c3d6e2",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "skew-12",
+    "input": "60381fa56b786429c3306620169540ef3fcee7cfa66543978e605fb4c2c3d6e2",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "skew-12",
+    "input": "60381fa56b786429c3306620169540ef3fcee7cfa66543978e605fb4c2c3d6e2",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "tree-51",
+    "input": "96dbc04b49ac16729cc66647e4cc8ca2d22a5e4674b765528aed325db02e7968",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "tree-51",
+    "input": "96dbc04b49ac16729cc66647e4cc8ca2d22a5e4674b765528aed325db02e7968",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "tree-51",
+    "input": "96dbc04b49ac16729cc66647e4cc8ca2d22a5e4674b765528aed325db02e7968",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "tree-51",
+    "input": "96dbc04b49ac16729cc66647e4cc8ca2d22a5e4674b765528aed325db02e7968",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "tree-51",
+    "input": "96dbc04b49ac16729cc66647e4cc8ca2d22a5e4674b765528aed325db02e7968",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "tree-51",
+    "input": "96dbc04b49ac16729cc66647e4cc8ca2d22a5e4674b765528aed325db02e7968",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "tree-51",
+    "input": "96dbc04b49ac16729cc66647e4cc8ca2d22a5e4674b765528aed325db02e7968",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "tree-51",
+    "input": "96dbc04b49ac16729cc66647e4cc8ca2d22a5e4674b765528aed325db02e7968",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "tree-51",
+    "input": "96dbc04b49ac16729cc66647e4cc8ca2d22a5e4674b765528aed325db02e7968",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "redundant-33",
+    "input": "9883e437bfc3ad022b5811671040053239bfbb38d108a7c822cc29d9972c2c0f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "redundant-33",
+    "input": "9883e437bfc3ad022b5811671040053239bfbb38d108a7c822cc29d9972c2c0f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "redundant-33",
+    "input": "9883e437bfc3ad022b5811671040053239bfbb38d108a7c822cc29d9972c2c0f",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "redundant-33",
+    "input": "9883e437bfc3ad022b5811671040053239bfbb38d108a7c822cc29d9972c2c0f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "redundant-33",
+    "input": "9883e437bfc3ad022b5811671040053239bfbb38d108a7c822cc29d9972c2c0f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "redundant-33",
+    "input": "9883e437bfc3ad022b5811671040053239bfbb38d108a7c822cc29d9972c2c0f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "redundant-33",
+    "input": "9883e437bfc3ad022b5811671040053239bfbb38d108a7c822cc29d9972c2c0f",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "redundant-33",
+    "input": "9883e437bfc3ad022b5811671040053239bfbb38d108a7c822cc29d9972c2c0f",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "redundant-33",
+    "input": "9883e437bfc3ad022b5811671040053239bfbb38d108a7c822cc29d9972c2c0f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "redundant-18",
+    "input": "d0ef4dedaecc082cb347b12e182fddf15c1adbb9880699ec8c550cc10b4b6065",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "redundant-18",
+    "input": "d0ef4dedaecc082cb347b12e182fddf15c1adbb9880699ec8c550cc10b4b6065",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "redundant-18",
+    "input": "d0ef4dedaecc082cb347b12e182fddf15c1adbb9880699ec8c550cc10b4b6065",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "redundant-18",
+    "input": "d0ef4dedaecc082cb347b12e182fddf15c1adbb9880699ec8c550cc10b4b6065",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "redundant-18",
+    "input": "d0ef4dedaecc082cb347b12e182fddf15c1adbb9880699ec8c550cc10b4b6065",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "redundant-18",
+    "input": "d0ef4dedaecc082cb347b12e182fddf15c1adbb9880699ec8c550cc10b4b6065",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "redundant-18",
+    "input": "d0ef4dedaecc082cb347b12e182fddf15c1adbb9880699ec8c550cc10b4b6065",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "redundant-18",
+    "input": "d0ef4dedaecc082cb347b12e182fddf15c1adbb9880699ec8c550cc10b4b6065",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "redundant-18",
+    "input": "d0ef4dedaecc082cb347b12e182fddf15c1adbb9880699ec8c550cc10b4b6065",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "bank-64",
+    "input": "612a7c506f50a53cbba29208761585e63e0f1fcc1a37ed3e68f544ce68d1cb6c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "bank-64",
+    "input": "612a7c506f50a53cbba29208761585e63e0f1fcc1a37ed3e68f544ce68d1cb6c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "bank-64",
+    "input": "612a7c506f50a53cbba29208761585e63e0f1fcc1a37ed3e68f544ce68d1cb6c",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "bank-64",
+    "input": "612a7c506f50a53cbba29208761585e63e0f1fcc1a37ed3e68f544ce68d1cb6c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "bank-64",
+    "input": "612a7c506f50a53cbba29208761585e63e0f1fcc1a37ed3e68f544ce68d1cb6c",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "bank-64",
+    "input": "612a7c506f50a53cbba29208761585e63e0f1fcc1a37ed3e68f544ce68d1cb6c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "bank-64",
+    "input": "612a7c506f50a53cbba29208761585e63e0f1fcc1a37ed3e68f544ce68d1cb6c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "bank-64",
+    "input": "612a7c506f50a53cbba29208761585e63e0f1fcc1a37ed3e68f544ce68d1cb6c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "bank-64",
+    "input": "612a7c506f50a53cbba29208761585e63e0f1fcc1a37ed3e68f544ce68d1cb6c",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "skew-96",
+    "input": "ab5380e23ee538e3cb1bd1d3cf4d00540f2e91a2d41b94dc05cdd58eaa62df03",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "skew-96",
+    "input": "ab5380e23ee538e3cb1bd1d3cf4d00540f2e91a2d41b94dc05cdd58eaa62df03",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "skew-96",
+    "input": "ab5380e23ee538e3cb1bd1d3cf4d00540f2e91a2d41b94dc05cdd58eaa62df03",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "skew-96",
+    "input": "ab5380e23ee538e3cb1bd1d3cf4d00540f2e91a2d41b94dc05cdd58eaa62df03",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "skew-96",
+    "input": "ab5380e23ee538e3cb1bd1d3cf4d00540f2e91a2d41b94dc05cdd58eaa62df03",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "skew-96",
+    "input": "ab5380e23ee538e3cb1bd1d3cf4d00540f2e91a2d41b94dc05cdd58eaa62df03",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "skew-96",
+    "input": "ab5380e23ee538e3cb1bd1d3cf4d00540f2e91a2d41b94dc05cdd58eaa62df03",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "skew-96",
+    "input": "ab5380e23ee538e3cb1bd1d3cf4d00540f2e91a2d41b94dc05cdd58eaa62df03",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "skew-96",
+    "input": "ab5380e23ee538e3cb1bd1d3cf4d00540f2e91a2d41b94dc05cdd58eaa62df03",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "bank-513",
+    "input": "da03d24dd677ea866ab3c74992fae01ab843f9e7cb0286f8983afd8f25b3c74b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "bank-513",
+    "input": "da03d24dd677ea866ab3c74992fae01ab843f9e7cb0286f8983afd8f25b3c74b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "bank-513",
+    "input": "da03d24dd677ea866ab3c74992fae01ab843f9e7cb0286f8983afd8f25b3c74b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "bank-513",
+    "input": "da03d24dd677ea866ab3c74992fae01ab843f9e7cb0286f8983afd8f25b3c74b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "bank-513",
+    "input": "da03d24dd677ea866ab3c74992fae01ab843f9e7cb0286f8983afd8f25b3c74b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "bank-513",
+    "input": "da03d24dd677ea866ab3c74992fae01ab843f9e7cb0286f8983afd8f25b3c74b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "bank-513",
+    "input": "da03d24dd677ea866ab3c74992fae01ab843f9e7cb0286f8983afd8f25b3c74b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "bank-513",
+    "input": "da03d24dd677ea866ab3c74992fae01ab843f9e7cb0286f8983afd8f25b3c74b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "bank-513",
+    "input": "da03d24dd677ea866ab3c74992fae01ab843f9e7cb0286f8983afd8f25b3c74b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "adder-24",
+    "input": "c6c1ab91cfd93e1a459b58f9378f12dd30d6bb0fe392e3783fbd21c506de82ed",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "adder-24",
+    "input": "c6c1ab91cfd93e1a459b58f9378f12dd30d6bb0fe392e3783fbd21c506de82ed",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "adder-24",
+    "input": "c6c1ab91cfd93e1a459b58f9378f12dd30d6bb0fe392e3783fbd21c506de82ed",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "adder-24",
+    "input": "c6c1ab91cfd93e1a459b58f9378f12dd30d6bb0fe392e3783fbd21c506de82ed",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "adder-24",
+    "input": "c6c1ab91cfd93e1a459b58f9378f12dd30d6bb0fe392e3783fbd21c506de82ed",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "adder-24",
+    "input": "c6c1ab91cfd93e1a459b58f9378f12dd30d6bb0fe392e3783fbd21c506de82ed",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "adder-24",
+    "input": "c6c1ab91cfd93e1a459b58f9378f12dd30d6bb0fe392e3783fbd21c506de82ed",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "adder-24",
+    "input": "c6c1ab91cfd93e1a459b58f9378f12dd30d6bb0fe392e3783fbd21c506de82ed",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "adder-24",
+    "input": "c6c1ab91cfd93e1a459b58f9378f12dd30d6bb0fe392e3783fbd21c506de82ed",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "dag-200",
+    "input": "df4f9df4d89c95f9889c85a10c95060ef2c60cb248f027adf4896c590e10809f",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "dag-200",
+    "input": "df4f9df4d89c95f9889c85a10c95060ef2c60cb248f027adf4896c590e10809f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "dag-200",
+    "input": "df4f9df4d89c95f9889c85a10c95060ef2c60cb248f027adf4896c590e10809f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "dag-200",
+    "input": "df4f9df4d89c95f9889c85a10c95060ef2c60cb248f027adf4896c590e10809f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "dag-200",
+    "input": "df4f9df4d89c95f9889c85a10c95060ef2c60cb248f027adf4896c590e10809f",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "dag-200",
+    "input": "df4f9df4d89c95f9889c85a10c95060ef2c60cb248f027adf4896c590e10809f",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "dag-200",
+    "input": "df4f9df4d89c95f9889c85a10c95060ef2c60cb248f027adf4896c590e10809f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "dag-200",
+    "input": "df4f9df4d89c95f9889c85a10c95060ef2c60cb248f027adf4896c590e10809f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "dag-200",
+    "input": "df4f9df4d89c95f9889c85a10c95060ef2c60cb248f027adf4896c590e10809f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "parity-64",
+    "input": "48bfdb7c5d0a0953c8e9883bc7eb304f36cefa1ea92aec87cdaf97a81b824cf8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "parity-64",
+    "input": "48bfdb7c5d0a0953c8e9883bc7eb304f36cefa1ea92aec87cdaf97a81b824cf8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "parity-64",
+    "input": "48bfdb7c5d0a0953c8e9883bc7eb304f36cefa1ea92aec87cdaf97a81b824cf8",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "parity-64",
+    "input": "48bfdb7c5d0a0953c8e9883bc7eb304f36cefa1ea92aec87cdaf97a81b824cf8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "parity-64",
+    "input": "48bfdb7c5d0a0953c8e9883bc7eb304f36cefa1ea92aec87cdaf97a81b824cf8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "parity-64",
+    "input": "48bfdb7c5d0a0953c8e9883bc7eb304f36cefa1ea92aec87cdaf97a81b824cf8",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "parity-64",
+    "input": "48bfdb7c5d0a0953c8e9883bc7eb304f36cefa1ea92aec87cdaf97a81b824cf8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "parity-64",
+    "input": "48bfdb7c5d0a0953c8e9883bc7eb304f36cefa1ea92aec87cdaf97a81b824cf8",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "parity-64",
+    "input": "48bfdb7c5d0a0953c8e9883bc7eb304f36cefa1ea92aec87cdaf97a81b824cf8",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "redundant-5",
+    "input": "49da41ceffdb3923025228010eccffbc6195e883bfcf9883dd2d951ad413d204",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "redundant-5",
+    "input": "49da41ceffdb3923025228010eccffbc6195e883bfcf9883dd2d951ad413d204",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "redundant-5",
+    "input": "49da41ceffdb3923025228010eccffbc6195e883bfcf9883dd2d951ad413d204",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "redundant-5",
+    "input": "49da41ceffdb3923025228010eccffbc6195e883bfcf9883dd2d951ad413d204",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "redundant-5",
+    "input": "49da41ceffdb3923025228010eccffbc6195e883bfcf9883dd2d951ad413d204",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "redundant-5",
+    "input": "49da41ceffdb3923025228010eccffbc6195e883bfcf9883dd2d951ad413d204",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "redundant-5",
+    "input": "49da41ceffdb3923025228010eccffbc6195e883bfcf9883dd2d951ad413d204",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "redundant-5",
+    "input": "49da41ceffdb3923025228010eccffbc6195e883bfcf9883dd2d951ad413d204",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "redundant-5",
+    "input": "49da41ceffdb3923025228010eccffbc6195e883bfcf9883dd2d951ad413d204",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "tree-157",
+    "input": "c23684877e4afbabfe076acf8274f081cda728c5b19babaac74e71f454e2f2cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "tree-157",
+    "input": "c23684877e4afbabfe076acf8274f081cda728c5b19babaac74e71f454e2f2cd",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "tree-157",
+    "input": "c23684877e4afbabfe076acf8274f081cda728c5b19babaac74e71f454e2f2cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "tree-157",
+    "input": "c23684877e4afbabfe076acf8274f081cda728c5b19babaac74e71f454e2f2cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "tree-157",
+    "input": "c23684877e4afbabfe076acf8274f081cda728c5b19babaac74e71f454e2f2cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "tree-157",
+    "input": "c23684877e4afbabfe076acf8274f081cda728c5b19babaac74e71f454e2f2cd",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "tree-157",
+    "input": "c23684877e4afbabfe076acf8274f081cda728c5b19babaac74e71f454e2f2cd",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "tree-157",
+    "input": "c23684877e4afbabfe076acf8274f081cda728c5b19babaac74e71f454e2f2cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "tree-157",
+    "input": "c23684877e4afbabfe076acf8274f081cda728c5b19babaac74e71f454e2f2cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "redundant-12",
+    "input": "773483b924764640c9c5d3cc17d0e6bff6511f9b7f61e389293282cff95c310c",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "redundant-12",
+    "input": "773483b924764640c9c5d3cc17d0e6bff6511f9b7f61e389293282cff95c310c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "redundant-12",
+    "input": "773483b924764640c9c5d3cc17d0e6bff6511f9b7f61e389293282cff95c310c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "redundant-12",
+    "input": "773483b924764640c9c5d3cc17d0e6bff6511f9b7f61e389293282cff95c310c",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "redundant-12",
+    "input": "773483b924764640c9c5d3cc17d0e6bff6511f9b7f61e389293282cff95c310c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "redundant-12",
+    "input": "773483b924764640c9c5d3cc17d0e6bff6511f9b7f61e389293282cff95c310c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "redundant-12",
+    "input": "773483b924764640c9c5d3cc17d0e6bff6511f9b7f61e389293282cff95c310c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "redundant-12",
+    "input": "773483b924764640c9c5d3cc17d0e6bff6511f9b7f61e389293282cff95c310c",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "redundant-12",
+    "input": "773483b924764640c9c5d3cc17d0e6bff6511f9b7f61e389293282cff95c310c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "parity-32",
+    "input": "86b379dcede4cb0721c4b9cf0db8d9d6af126ea3f30c89ae0ba0dc93d64ceb5a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "parity-32",
+    "input": "86b379dcede4cb0721c4b9cf0db8d9d6af126ea3f30c89ae0ba0dc93d64ceb5a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "parity-32",
+    "input": "86b379dcede4cb0721c4b9cf0db8d9d6af126ea3f30c89ae0ba0dc93d64ceb5a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "parity-32",
+    "input": "86b379dcede4cb0721c4b9cf0db8d9d6af126ea3f30c89ae0ba0dc93d64ceb5a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "parity-32",
+    "input": "86b379dcede4cb0721c4b9cf0db8d9d6af126ea3f30c89ae0ba0dc93d64ceb5a",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "parity-32",
+    "input": "86b379dcede4cb0721c4b9cf0db8d9d6af126ea3f30c89ae0ba0dc93d64ceb5a",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "parity-32",
+    "input": "86b379dcede4cb0721c4b9cf0db8d9d6af126ea3f30c89ae0ba0dc93d64ceb5a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "parity-32",
+    "input": "86b379dcede4cb0721c4b9cf0db8d9d6af126ea3f30c89ae0ba0dc93d64ceb5a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "parity-32",
+    "input": "86b379dcede4cb0721c4b9cf0db8d9d6af126ea3f30c89ae0ba0dc93d64ceb5a",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "tree-13",
+    "input": "e634e3419ecf7c8445f284babecf46ecd7525a6811854752599b3cebdbac9efe",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "tree-13",
+    "input": "e634e3419ecf7c8445f284babecf46ecd7525a6811854752599b3cebdbac9efe",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "tree-13",
+    "input": "e634e3419ecf7c8445f284babecf46ecd7525a6811854752599b3cebdbac9efe",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "tree-13",
+    "input": "e634e3419ecf7c8445f284babecf46ecd7525a6811854752599b3cebdbac9efe",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "tree-13",
+    "input": "e634e3419ecf7c8445f284babecf46ecd7525a6811854752599b3cebdbac9efe",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "tree-13",
+    "input": "e634e3419ecf7c8445f284babecf46ecd7525a6811854752599b3cebdbac9efe",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "tree-13",
+    "input": "e634e3419ecf7c8445f284babecf46ecd7525a6811854752599b3cebdbac9efe",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "tree-13",
+    "input": "e634e3419ecf7c8445f284babecf46ecd7525a6811854752599b3cebdbac9efe",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "tree-13",
+    "input": "e634e3419ecf7c8445f284babecf46ecd7525a6811854752599b3cebdbac9efe",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "parity-16",
+    "input": "ce15d25fcd7adfdeaf02efa5ff4d3a1b289e31d449b59cbe3ea9237f10c6584b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "parity-16",
+    "input": "ce15d25fcd7adfdeaf02efa5ff4d3a1b289e31d449b59cbe3ea9237f10c6584b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "parity-16",
+    "input": "ce15d25fcd7adfdeaf02efa5ff4d3a1b289e31d449b59cbe3ea9237f10c6584b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "parity-16",
+    "input": "ce15d25fcd7adfdeaf02efa5ff4d3a1b289e31d449b59cbe3ea9237f10c6584b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "parity-16",
+    "input": "ce15d25fcd7adfdeaf02efa5ff4d3a1b289e31d449b59cbe3ea9237f10c6584b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "parity-16",
+    "input": "ce15d25fcd7adfdeaf02efa5ff4d3a1b289e31d449b59cbe3ea9237f10c6584b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "parity-16",
+    "input": "ce15d25fcd7adfdeaf02efa5ff4d3a1b289e31d449b59cbe3ea9237f10c6584b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "parity-16",
+    "input": "ce15d25fcd7adfdeaf02efa5ff4d3a1b289e31d449b59cbe3ea9237f10c6584b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "parity-16",
+    "input": "ce15d25fcd7adfdeaf02efa5ff4d3a1b289e31d449b59cbe3ea9237f10c6584b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "adder-10",
+    "input": "3de6a89ed8a84125b792c01b8f4b9029f1c306a45210b289e3e3c3a6df97f6de",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "adder-10",
+    "input": "3de6a89ed8a84125b792c01b8f4b9029f1c306a45210b289e3e3c3a6df97f6de",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "adder-10",
+    "input": "3de6a89ed8a84125b792c01b8f4b9029f1c306a45210b289e3e3c3a6df97f6de",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "adder-10",
+    "input": "3de6a89ed8a84125b792c01b8f4b9029f1c306a45210b289e3e3c3a6df97f6de",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "adder-10",
+    "input": "3de6a89ed8a84125b792c01b8f4b9029f1c306a45210b289e3e3c3a6df97f6de",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "adder-10",
+    "input": "3de6a89ed8a84125b792c01b8f4b9029f1c306a45210b289e3e3c3a6df97f6de",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "adder-10",
+    "input": "3de6a89ed8a84125b792c01b8f4b9029f1c306a45210b289e3e3c3a6df97f6de",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "adder-10",
+    "input": "3de6a89ed8a84125b792c01b8f4b9029f1c306a45210b289e3e3c3a6df97f6de",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "adder-10",
+    "input": "3de6a89ed8a84125b792c01b8f4b9029f1c306a45210b289e3e3c3a6df97f6de",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "bank-511",
+    "input": "a281e43b8dc3a36afac67728335a60eea54b53cbf3c5afd951158740ca22a8e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "bank-511",
+    "input": "a281e43b8dc3a36afac67728335a60eea54b53cbf3c5afd951158740ca22a8e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "bank-511",
+    "input": "a281e43b8dc3a36afac67728335a60eea54b53cbf3c5afd951158740ca22a8e1",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "bank-511",
+    "input": "a281e43b8dc3a36afac67728335a60eea54b53cbf3c5afd951158740ca22a8e1",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "bank-511",
+    "input": "a281e43b8dc3a36afac67728335a60eea54b53cbf3c5afd951158740ca22a8e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "bank-511",
+    "input": "a281e43b8dc3a36afac67728335a60eea54b53cbf3c5afd951158740ca22a8e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "bank-511",
+    "input": "a281e43b8dc3a36afac67728335a60eea54b53cbf3c5afd951158740ca22a8e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "bank-511",
+    "input": "a281e43b8dc3a36afac67728335a60eea54b53cbf3c5afd951158740ca22a8e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "bank-511",
+    "input": "a281e43b8dc3a36afac67728335a60eea54b53cbf3c5afd951158740ca22a8e1",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "bank-601",
+    "input": "bcb4b6f1691b9b20572b79ef9628d6103b1374e9efbc994c2b1029d3e33f776b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "bank-601",
+    "input": "bcb4b6f1691b9b20572b79ef9628d6103b1374e9efbc994c2b1029d3e33f776b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "bank-601",
+    "input": "bcb4b6f1691b9b20572b79ef9628d6103b1374e9efbc994c2b1029d3e33f776b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "bank-601",
+    "input": "bcb4b6f1691b9b20572b79ef9628d6103b1374e9efbc994c2b1029d3e33f776b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "bank-601",
+    "input": "bcb4b6f1691b9b20572b79ef9628d6103b1374e9efbc994c2b1029d3e33f776b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "bank-601",
+    "input": "bcb4b6f1691b9b20572b79ef9628d6103b1374e9efbc994c2b1029d3e33f776b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "bank-601",
+    "input": "bcb4b6f1691b9b20572b79ef9628d6103b1374e9efbc994c2b1029d3e33f776b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "bank-601",
+    "input": "bcb4b6f1691b9b20572b79ef9628d6103b1374e9efbc994c2b1029d3e33f776b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "bank-601",
+    "input": "bcb4b6f1691b9b20572b79ef9628d6103b1374e9efbc994c2b1029d3e33f776b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "dag-72",
+    "input": "9b64d8db980405153aa232e2e85f6fed9b67b2269869f4fa796369245efd2c9f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "dag-72",
+    "input": "9b64d8db980405153aa232e2e85f6fed9b67b2269869f4fa796369245efd2c9f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "dag-72",
+    "input": "9b64d8db980405153aa232e2e85f6fed9b67b2269869f4fa796369245efd2c9f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "dag-72",
+    "input": "9b64d8db980405153aa232e2e85f6fed9b67b2269869f4fa796369245efd2c9f",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "dag-72",
+    "input": "9b64d8db980405153aa232e2e85f6fed9b67b2269869f4fa796369245efd2c9f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "dag-72",
+    "input": "9b64d8db980405153aa232e2e85f6fed9b67b2269869f4fa796369245efd2c9f",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "dag-72",
+    "input": "9b64d8db980405153aa232e2e85f6fed9b67b2269869f4fa796369245efd2c9f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "dag-72",
+    "input": "9b64d8db980405153aa232e2e85f6fed9b67b2269869f4fa796369245efd2c9f",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "dag-72",
+    "input": "9b64d8db980405153aa232e2e85f6fed9b67b2269869f4fa796369245efd2c9f",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "skew-155",
+    "input": "057043e4672e7cb39c7bd84146d9f5a9e801550e12e8cd59e14a0f70de9f3180",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "skew-155",
+    "input": "057043e4672e7cb39c7bd84146d9f5a9e801550e12e8cd59e14a0f70de9f3180",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "skew-155",
+    "input": "057043e4672e7cb39c7bd84146d9f5a9e801550e12e8cd59e14a0f70de9f3180",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "skew-155",
+    "input": "057043e4672e7cb39c7bd84146d9f5a9e801550e12e8cd59e14a0f70de9f3180",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "skew-155",
+    "input": "057043e4672e7cb39c7bd84146d9f5a9e801550e12e8cd59e14a0f70de9f3180",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "skew-155",
+    "input": "057043e4672e7cb39c7bd84146d9f5a9e801550e12e8cd59e14a0f70de9f3180",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "skew-155",
+    "input": "057043e4672e7cb39c7bd84146d9f5a9e801550e12e8cd59e14a0f70de9f3180",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "skew-155",
+    "input": "057043e4672e7cb39c7bd84146d9f5a9e801550e12e8cd59e14a0f70de9f3180",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "skew-155",
+    "input": "057043e4672e7cb39c7bd84146d9f5a9e801550e12e8cd59e14a0f70de9f3180",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "adder-4",
+    "input": "87c7028809a7546b622cc3bb30981a348d28dbf686922b85f5c3f298834f7449",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "adder-4",
+    "input": "87c7028809a7546b622cc3bb30981a348d28dbf686922b85f5c3f298834f7449",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "adder-4",
+    "input": "87c7028809a7546b622cc3bb30981a348d28dbf686922b85f5c3f298834f7449",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "adder-4",
+    "input": "87c7028809a7546b622cc3bb30981a348d28dbf686922b85f5c3f298834f7449",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "adder-4",
+    "input": "87c7028809a7546b622cc3bb30981a348d28dbf686922b85f5c3f298834f7449",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "adder-4",
+    "input": "87c7028809a7546b622cc3bb30981a348d28dbf686922b85f5c3f298834f7449",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "adder-4",
+    "input": "87c7028809a7546b622cc3bb30981a348d28dbf686922b85f5c3f298834f7449",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "adder-4",
+    "input": "87c7028809a7546b622cc3bb30981a348d28dbf686922b85f5c3f298834f7449",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "adder-4",
+    "input": "87c7028809a7546b622cc3bb30981a348d28dbf686922b85f5c3f298834f7449",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "parity-100",
+    "input": "17082eea62817f1c0ccf9650186eebef7526b35090a9414d750f382e0329178b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "parity-100",
+    "input": "17082eea62817f1c0ccf9650186eebef7526b35090a9414d750f382e0329178b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "parity-100",
+    "input": "17082eea62817f1c0ccf9650186eebef7526b35090a9414d750f382e0329178b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "parity-100",
+    "input": "17082eea62817f1c0ccf9650186eebef7526b35090a9414d750f382e0329178b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "parity-100",
+    "input": "17082eea62817f1c0ccf9650186eebef7526b35090a9414d750f382e0329178b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "parity-100",
+    "input": "17082eea62817f1c0ccf9650186eebef7526b35090a9414d750f382e0329178b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "parity-100",
+    "input": "17082eea62817f1c0ccf9650186eebef7526b35090a9414d750f382e0329178b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "parity-100",
+    "input": "17082eea62817f1c0ccf9650186eebef7526b35090a9414d750f382e0329178b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "parity-100",
+    "input": "17082eea62817f1c0ccf9650186eebef7526b35090a9414d750f382e0329178b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "skew-48",
+    "input": "62379be2945b47877c073f67c14f548529e9c8a8d9a0a64bcf495f7b60e272ff",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "skew-48",
+    "input": "62379be2945b47877c073f67c14f548529e9c8a8d9a0a64bcf495f7b60e272ff",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "skew-48",
+    "input": "62379be2945b47877c073f67c14f548529e9c8a8d9a0a64bcf495f7b60e272ff",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "skew-48",
+    "input": "62379be2945b47877c073f67c14f548529e9c8a8d9a0a64bcf495f7b60e272ff",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "skew-48",
+    "input": "62379be2945b47877c073f67c14f548529e9c8a8d9a0a64bcf495f7b60e272ff",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "skew-48",
+    "input": "62379be2945b47877c073f67c14f548529e9c8a8d9a0a64bcf495f7b60e272ff",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "skew-48",
+    "input": "62379be2945b47877c073f67c14f548529e9c8a8d9a0a64bcf495f7b60e272ff",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "skew-48",
+    "input": "62379be2945b47877c073f67c14f548529e9c8a8d9a0a64bcf495f7b60e272ff",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "skew-48",
+    "input": "62379be2945b47877c073f67c14f548529e9c8a8d9a0a64bcf495f7b60e272ff",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "tree-97",
+    "input": "157561f3f2c1a0a73386b61fc0e9dd07866026b02ec9e2273bdb96bb443fe894",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "tree-97",
+    "input": "157561f3f2c1a0a73386b61fc0e9dd07866026b02ec9e2273bdb96bb443fe894",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "tree-97",
+    "input": "157561f3f2c1a0a73386b61fc0e9dd07866026b02ec9e2273bdb96bb443fe894",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "tree-97",
+    "input": "157561f3f2c1a0a73386b61fc0e9dd07866026b02ec9e2273bdb96bb443fe894",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "tree-97",
+    "input": "157561f3f2c1a0a73386b61fc0e9dd07866026b02ec9e2273bdb96bb443fe894",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "tree-97",
+    "input": "157561f3f2c1a0a73386b61fc0e9dd07866026b02ec9e2273bdb96bb443fe894",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "tree-97",
+    "input": "157561f3f2c1a0a73386b61fc0e9dd07866026b02ec9e2273bdb96bb443fe894",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "tree-97",
+    "input": "157561f3f2c1a0a73386b61fc0e9dd07866026b02ec9e2273bdb96bb443fe894",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "tree-97",
+    "input": "157561f3f2c1a0a73386b61fc0e9dd07866026b02ec9e2273bdb96bb443fe894",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "bank-451",
+    "input": "06dd09b0ecd90d5823a7eae300397b8a385d0c9c23114a78a2839dd62bdf861e",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "bank-451",
+    "input": "06dd09b0ecd90d5823a7eae300397b8a385d0c9c23114a78a2839dd62bdf861e",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "bank-451",
+    "input": "06dd09b0ecd90d5823a7eae300397b8a385d0c9c23114a78a2839dd62bdf861e",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "bank-451",
+    "input": "06dd09b0ecd90d5823a7eae300397b8a385d0c9c23114a78a2839dd62bdf861e",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "bank-451",
+    "input": "06dd09b0ecd90d5823a7eae300397b8a385d0c9c23114a78a2839dd62bdf861e",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "bank-451",
+    "input": "06dd09b0ecd90d5823a7eae300397b8a385d0c9c23114a78a2839dd62bdf861e",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "bank-451",
+    "input": "06dd09b0ecd90d5823a7eae300397b8a385d0c9c23114a78a2839dd62bdf861e",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "bank-451",
+    "input": "06dd09b0ecd90d5823a7eae300397b8a385d0c9c23114a78a2839dd62bdf861e",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "bank-451",
+    "input": "06dd09b0ecd90d5823a7eae300397b8a385d0c9c23114a78a2839dd62bdf861e",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "adder-16",
+    "input": "d1b10eeb53afb060a6a2293341baf12320dd4753e13abac8814379a3289e5339",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "adder-16",
+    "input": "d1b10eeb53afb060a6a2293341baf12320dd4753e13abac8814379a3289e5339",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "adder-16",
+    "input": "d1b10eeb53afb060a6a2293341baf12320dd4753e13abac8814379a3289e5339",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "adder-16",
+    "input": "d1b10eeb53afb060a6a2293341baf12320dd4753e13abac8814379a3289e5339",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "adder-16",
+    "input": "d1b10eeb53afb060a6a2293341baf12320dd4753e13abac8814379a3289e5339",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "adder-16",
+    "input": "d1b10eeb53afb060a6a2293341baf12320dd4753e13abac8814379a3289e5339",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "adder-16",
+    "input": "d1b10eeb53afb060a6a2293341baf12320dd4753e13abac8814379a3289e5339",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "adder-16",
+    "input": "d1b10eeb53afb060a6a2293341baf12320dd4753e13abac8814379a3289e5339",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "adder-16",
+    "input": "d1b10eeb53afb060a6a2293341baf12320dd4753e13abac8814379a3289e5339",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "dag-21",
+    "input": "27529085e235594f2c54ecb6cc8644d21e945efefe1156c35bff5c0bbca004d7",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "dag-21",
+    "input": "27529085e235594f2c54ecb6cc8644d21e945efefe1156c35bff5c0bbca004d7",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "dag-21",
+    "input": "27529085e235594f2c54ecb6cc8644d21e945efefe1156c35bff5c0bbca004d7",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "dag-21",
+    "input": "27529085e235594f2c54ecb6cc8644d21e945efefe1156c35bff5c0bbca004d7",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "dag-21",
+    "input": "27529085e235594f2c54ecb6cc8644d21e945efefe1156c35bff5c0bbca004d7",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "dag-21",
+    "input": "27529085e235594f2c54ecb6cc8644d21e945efefe1156c35bff5c0bbca004d7",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "dag-21",
+    "input": "27529085e235594f2c54ecb6cc8644d21e945efefe1156c35bff5c0bbca004d7",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "dag-21",
+    "input": "27529085e235594f2c54ecb6cc8644d21e945efefe1156c35bff5c0bbca004d7",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "dag-21",
+    "input": "27529085e235594f2c54ecb6cc8644d21e945efefe1156c35bff5c0bbca004d7",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "dag-120",
+    "input": "6908cd5520eed37ff57c7b8f61541733514ed10b6ffbeac44e7cef4124a13a9c",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "dag-120",
+    "input": "6908cd5520eed37ff57c7b8f61541733514ed10b6ffbeac44e7cef4124a13a9c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "dag-120",
+    "input": "6908cd5520eed37ff57c7b8f61541733514ed10b6ffbeac44e7cef4124a13a9c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "dag-120",
+    "input": "6908cd5520eed37ff57c7b8f61541733514ed10b6ffbeac44e7cef4124a13a9c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "dag-120",
+    "input": "6908cd5520eed37ff57c7b8f61541733514ed10b6ffbeac44e7cef4124a13a9c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "dag-120",
+    "input": "6908cd5520eed37ff57c7b8f61541733514ed10b6ffbeac44e7cef4124a13a9c",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "dag-120",
+    "input": "6908cd5520eed37ff57c7b8f61541733514ed10b6ffbeac44e7cef4124a13a9c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "dag-120",
+    "input": "6908cd5520eed37ff57c7b8f61541733514ed10b6ffbeac44e7cef4124a13a9c",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "dag-120",
+    "input": "6908cd5520eed37ff57c7b8f61541733514ed10b6ffbeac44e7cef4124a13a9c",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "bank-193",
+    "input": "a425d03507787a5cadab9f70132f01bd85731c1e314c2c2831edbe0489bee4e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "bank-193",
+    "input": "a425d03507787a5cadab9f70132f01bd85731c1e314c2c2831edbe0489bee4e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "bank-193",
+    "input": "a425d03507787a5cadab9f70132f01bd85731c1e314c2c2831edbe0489bee4e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "bank-193",
+    "input": "a425d03507787a5cadab9f70132f01bd85731c1e314c2c2831edbe0489bee4e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "bank-193",
+    "input": "a425d03507787a5cadab9f70132f01bd85731c1e314c2c2831edbe0489bee4e1",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "bank-193",
+    "input": "a425d03507787a5cadab9f70132f01bd85731c1e314c2c2831edbe0489bee4e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "bank-193",
+    "input": "a425d03507787a5cadab9f70132f01bd85731c1e314c2c2831edbe0489bee4e1",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "bank-193",
+    "input": "a425d03507787a5cadab9f70132f01bd85731c1e314c2c2831edbe0489bee4e1",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "bank-193",
+    "input": "a425d03507787a5cadab9f70132f01bd85731c1e314c2c2831edbe0489bee4e1",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "redundant-8",
+    "input": "c8fafd3051e84460410975fe5e3374bec5963553f92a67ac69c0de73d2d7f33a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "redundant-8",
+    "input": "c8fafd3051e84460410975fe5e3374bec5963553f92a67ac69c0de73d2d7f33a",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "redundant-8",
+    "input": "c8fafd3051e84460410975fe5e3374bec5963553f92a67ac69c0de73d2d7f33a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "redundant-8",
+    "input": "c8fafd3051e84460410975fe5e3374bec5963553f92a67ac69c0de73d2d7f33a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "redundant-8",
+    "input": "c8fafd3051e84460410975fe5e3374bec5963553f92a67ac69c0de73d2d7f33a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "redundant-8",
+    "input": "c8fafd3051e84460410975fe5e3374bec5963553f92a67ac69c0de73d2d7f33a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "redundant-8",
+    "input": "c8fafd3051e84460410975fe5e3374bec5963553f92a67ac69c0de73d2d7f33a",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "redundant-8",
+    "input": "c8fafd3051e84460410975fe5e3374bec5963553f92a67ac69c0de73d2d7f33a",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "redundant-8",
+    "input": "c8fafd3051e84460410975fe5e3374bec5963553f92a67ac69c0de73d2d7f33a",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "skew-25",
+    "input": "b9c74b92fff57bfc4346ee639bc5f2966118f260ca126f1f296847510a21bd05",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "skew-25",
+    "input": "b9c74b92fff57bfc4346ee639bc5f2966118f260ca126f1f296847510a21bd05",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "skew-25",
+    "input": "b9c74b92fff57bfc4346ee639bc5f2966118f260ca126f1f296847510a21bd05",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "skew-25",
+    "input": "b9c74b92fff57bfc4346ee639bc5f2966118f260ca126f1f296847510a21bd05",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "skew-25",
+    "input": "b9c74b92fff57bfc4346ee639bc5f2966118f260ca126f1f296847510a21bd05",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "skew-25",
+    "input": "b9c74b92fff57bfc4346ee639bc5f2966118f260ca126f1f296847510a21bd05",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "skew-25",
+    "input": "b9c74b92fff57bfc4346ee639bc5f2966118f260ca126f1f296847510a21bd05",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "skew-25",
+    "input": "b9c74b92fff57bfc4346ee639bc5f2966118f260ca126f1f296847510a21bd05",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "skew-25",
+    "input": "b9c74b92fff57bfc4346ee639bc5f2966118f260ca126f1f296847510a21bd05",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "adder-6",
+    "input": "f61efab4c2e243364e6a3747838fc7e34685215852e5bf7c86595a76308041af",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "adder-6",
+    "input": "f61efab4c2e243364e6a3747838fc7e34685215852e5bf7c86595a76308041af",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "adder-6",
+    "input": "f61efab4c2e243364e6a3747838fc7e34685215852e5bf7c86595a76308041af",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "adder-6",
+    "input": "f61efab4c2e243364e6a3747838fc7e34685215852e5bf7c86595a76308041af",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "adder-6",
+    "input": "f61efab4c2e243364e6a3747838fc7e34685215852e5bf7c86595a76308041af",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "adder-6",
+    "input": "f61efab4c2e243364e6a3747838fc7e34685215852e5bf7c86595a76308041af",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "adder-6",
+    "input": "f61efab4c2e243364e6a3747838fc7e34685215852e5bf7c86595a76308041af",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "adder-6",
+    "input": "f61efab4c2e243364e6a3747838fc7e34685215852e5bf7c86595a76308041af",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "adder-6",
+    "input": "f61efab4c2e243364e6a3747838fc7e34685215852e5bf7c86595a76308041af",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "parity-8",
+    "input": "ff269910fbd1ec4659126926a27c8728ffb4dbef3c050097f5759ab66b30f7cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "parity-8",
+    "input": "ff269910fbd1ec4659126926a27c8728ffb4dbef3c050097f5759ab66b30f7cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "parity-8",
+    "input": "ff269910fbd1ec4659126926a27c8728ffb4dbef3c050097f5759ab66b30f7cd",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "parity-8",
+    "input": "ff269910fbd1ec4659126926a27c8728ffb4dbef3c050097f5759ab66b30f7cd",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "parity-8",
+    "input": "ff269910fbd1ec4659126926a27c8728ffb4dbef3c050097f5759ab66b30f7cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "parity-8",
+    "input": "ff269910fbd1ec4659126926a27c8728ffb4dbef3c050097f5759ab66b30f7cd",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "parity-8",
+    "input": "ff269910fbd1ec4659126926a27c8728ffb4dbef3c050097f5759ab66b30f7cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "parity-8",
+    "input": "ff269910fbd1ec4659126926a27c8728ffb4dbef3c050097f5759ab66b30f7cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "parity-8",
+    "input": "ff269910fbd1ec4659126926a27c8728ffb4dbef3c050097f5759ab66b30f7cd",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b2",
+    "cap": null,
+    "circuit": "bank-512",
+    "input": "fa75b2c56a1757c21d6582459dfa0eba3ba1e5fc170980354dfb5f8ba198961b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 8,
+    "circuit": "bank-512",
+    "input": "fa75b2c56a1757c21d6582459dfa0eba3ba1e5fc170980354dfb5f8ba198961b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b3",
+    "cap": 64,
+    "circuit": "bank-512",
+    "input": "fa75b2c56a1757c21d6582459dfa0eba3ba1e5fc170980354dfb5f8ba198961b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 8,
+    "circuit": "bank-512",
+    "input": "fa75b2c56a1757c21d6582459dfa0eba3ba1e5fc170980354dfb5f8ba198961b",
+    "protocol": "B",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 64,
+    "circuit": "bank-512",
+    "input": "fa75b2c56a1757c21d6582459dfa0eba3ba1e5fc170980354dfb5f8ba198961b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b4",
+    "cap": 64,
+    "circuit": "bank-512",
+    "input": "fa75b2c56a1757c21d6582459dfa0eba3ba1e5fc170980354dfb5f8ba198961b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b0",
+    "cap": null,
+    "circuit": "bank-512",
+    "input": "fa75b2c56a1757c21d6582459dfa0eba3ba1e5fc170980354dfb5f8ba198961b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b1",
+    "cap": null,
+    "circuit": "bank-512",
+    "input": "fa75b2c56a1757c21d6582459dfa0eba3ba1e5fc170980354dfb5f8ba198961b",
+    "protocol": "A",
+    "rep": 0
+  },
+  {
+    "arm": "b5",
+    "cap": 8,
+    "circuit": "bank-512",
+    "input": "fa75b2c56a1757c21d6582459dfa0eba3ba1e5fc170980354dfb5f8ba198961b",
+    "protocol": "B",
+    "rep": 0
+  }
+]

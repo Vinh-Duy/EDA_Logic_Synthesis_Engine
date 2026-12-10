@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 425" width="920" height="425" role="img" aria-labelledby="title description">
+<title id="title">Reachable AND and depth trade-off</title>
+<desc id="description">Pooled reductions from the shared compact B2 reference across 38 circuits. Higher values indicate larger structural reductions.</desc>
+<rect x="0" y="0" width="920" height="425" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif">
+<text x="24" y="34" font-size="23" font-weight="700" fill="#16304a" text-anchor="start">Reachable AND and depth trade-off</text>
+<text x="24" y="57" font-size="14" font-weight="400" fill="#42566a" text-anchor="start">Pooled reductions from the shared compact B2 reference across 38 circuits.</text>
+<rect x="24" y="72" width="13" height="13" fill="#005d86"/>
+<text x="45" y="84" font-size="13" font-weight="400" fill="#16304a" text-anchor="start">B3 Balance</text>
+<rect x="179" y="72" width="13" height="13" fill="#06735e"/>
+<text x="200" y="84" font-size="13" font-weight="400" fill="#16304a" text-anchor="start">B4 Rewrite</text>
+<rect x="329" y="72" width="13" height="13" fill="#8a4c16"/>
+<text x="350" y="84" font-size="13" font-weight="400" fill="#16304a" text-anchor="start">B5 Combined</text>
+<text x="94" y="116" font-size="16" font-weight="650" fill="#16304a" text-anchor="start">Default</text>
+<line x1="94" y1="136" x2="94" y2="357" stroke="#d8e0e8"/>
+<text x="94" y="377" font-size="12" font-weight="400" fill="#16304a" text-anchor="middle">0%</text>
+<line x1="248.5" y1="136" x2="248.5" y2="357" stroke="#d8e0e8"/>
+<text x="248.5" y="377" font-size="12" font-weight="400" fill="#16304a" text-anchor="middle">1%</text>
+<line x1="403" y1="136" x2="403" y2="357" stroke="#d8e0e8"/>
+<text x="403" y="377" font-size="12" font-weight="400" fill="#16304a" text-anchor="middle">2%</text>
+<line x1="94" y1="357" x2="403" y2="357" stroke="#d8e0e8"/>
+<text x="85" y="361" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">0%</text>
+<line x1="94" y1="283.333" x2="403" y2="283.333" stroke="#d8e0e8"/>
+<text x="85" y="287.333" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">5%</text>
+<line x1="94" y1="209.667" x2="403" y2="209.667" stroke="#d8e0e8"/>
+<text x="85" y="213.667" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">10%</text>
+<line x1="94" y1="136" x2="403" y2="136" stroke="#d8e0e8"/>
+<text x="85" y="140" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">15%</text>
+<circle cx="101.865" cy="165.277" r="5" fill="#005d86"><title>B3: 0.05% fewer reachable ANDs, 13.01% lower summed depth</title></circle>
+<circle cx="373.193" cy="350.091" r="5" fill="#06735e"><title>B4: 1.81% fewer reachable ANDs, 0.47% lower summed depth</title></circle>
+<circle cx="365.329" cy="190.322" r="5" fill="#8a4c16"><title>B5: 1.76% fewer reachable ANDs, 11.31% lower summed depth</title></circle>
+<text x="248.5" y="401" font-size="14" font-weight="400" fill="#16304a" text-anchor="middle">Reachable AND reduction</text>
+<text x="545" y="116" font-size="16" font-weight="650" fill="#16304a" text-anchor="start">Matched ceiling</text>
+<line x1="545" y1="136" x2="545" y2="357" stroke="#d8e0e8"/>
+<text x="545" y="377" font-size="12" font-weight="400" fill="#16304a" text-anchor="middle">0%</text>
+<line x1="699.5" y1="136" x2="699.5" y2="357" stroke="#d8e0e8"/>
+<text x="699.5" y="377" font-size="12" font-weight="400" fill="#16304a" text-anchor="middle">1%</text>
+<line x1="854" y1="136" x2="854" y2="357" stroke="#d8e0e8"/>
+<text x="854" y="377" font-size="12" font-weight="400" fill="#16304a" text-anchor="middle">2%</text>
+<line x1="545" y1="357" x2="854" y2="357" stroke="#d8e0e8"/>
+<text x="536" y="361" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">0%</text>
+<line x1="545" y1="283.333" x2="854" y2="283.333" stroke="#d8e0e8"/>
+<text x="536" y="287.333" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">5%</text>
+<line x1="545" y1="209.667" x2="854" y2="209.667" stroke="#d8e0e8"/>
+<text x="536" y="213.667" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">10%</text>
+<line x1="545" y1="136" x2="854" y2="136" stroke="#d8e0e8"/>
+<text x="536" y="140" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">15%</text>
+<circle cx="545" cy="181.685" r="5" fill="#005d86"><title>B3: 0.00% fewer reachable ANDs, 11.90% lower summed depth</title></circle>
+<circle cx="619.714" cy="353.546" r="5" fill="#06735e"><title>B4: 0.48% fewer reachable ANDs, 0.23% lower summed depth</title></circle>
+<circle cx="615.781" cy="192.912" r="5" fill="#8a4c16"><title>B5: 0.46% fewer reachable ANDs, 11.14% lower summed depth</title></circle>
+<text x="699.5" y="401" font-size="14" font-weight="400" fill="#16304a" text-anchor="middle">Reachable AND reduction</text>
+<g transform="translate(31 249) rotate(-90)"><text x="0" y="0" font-size="14" font-weight="400" fill="#16304a" text-anchor="middle">Summed max-depth reduction</text></g>
+</g>
+</svg>

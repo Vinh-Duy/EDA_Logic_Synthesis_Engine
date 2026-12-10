@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 375" width="920" height="375" role="img" aria-labelledby="title description">
+<title id="title">Structural results by arm</title>
+<desc id="description">Each total covers 38 circuits. Matched ceiling arms are B3–B5. The numeric results are in the accompanying tables.</desc>
+<rect x="0" y="0" width="920" height="375" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif">
+<text x="24" y="34" font-size="23" font-weight="700" fill="#16304a" text-anchor="start">Structural results by arm</text>
+<text x="24" y="57" font-size="14" font-weight="400" fill="#42566a" text-anchor="start">Each total covers 38 circuits. Matched ceiling arms are B3–B5.</text>
+<rect x="24" y="73" width="13" height="13" fill="#005d86"/>
+<text x="45" y="85" font-size="13" font-weight="400" fill="#16304a" text-anchor="start">Default</text>
+<rect x="132" y="73" width="13" height="13" fill="#8a4c16"/>
+<text x="153" y="85" font-size="13" font-weight="400" fill="#16304a" text-anchor="start">Matched ceiling</text>
+<text x="80" y="115" font-size="16" font-weight="650" fill="#16304a" text-anchor="start">Reachable ANDs</text>
+<line x1="80" y1="334" x2="416" y2="334" stroke="#d8e0e8"/>
+<text x="72" y="338" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">0</text>
+<line x1="80" y1="296" x2="416" y2="296" stroke="#d8e0e8"/>
+<text x="72" y="300" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">1,000</text>
+<line x1="80" y1="258" x2="416" y2="258" stroke="#d8e0e8"/>
+<text x="72" y="262" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">2,000</text>
+<line x1="80" y1="220" x2="416" y2="220" stroke="#d8e0e8"/>
+<text x="72" y="224" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">3,000</text>
+<line x1="80" y1="182" x2="416" y2="182" stroke="#d8e0e8"/>
+<text x="72" y="186" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">4,000</text>
+<line x1="80" y1="144" x2="416" y2="144" stroke="#d8e0e8"/>
+<text x="72" y="148" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">5,000</text>
+<text x="108" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B0</text>
+<rect x="98" y="180.86" width="20" height="153.14" fill="#005d86"/>
+<text x="164" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B1</text>
+<rect x="154" y="183.748" width="20" height="150.252" fill="#005d86"/>
+<text x="220" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B2</text>
+<rect x="210" y="184.698" width="20" height="149.302" fill="#005d86"/>
+<text x="276" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B3</text>
+<rect x="253" y="184.774" width="20" height="149.226" fill="#005d86"/>
+<rect x="279" y="184.698" width="20" height="149.302" fill="#8a4c16"/>
+<text x="332" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B4</text>
+<rect x="309" y="187.396" width="20" height="146.604" fill="#005d86"/>
+<rect x="335" y="185.42" width="20" height="148.58" fill="#8a4c16"/>
+<text x="388" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B5</text>
+<rect x="365" y="187.32" width="20" height="146.68" fill="#005d86"/>
+<rect x="391" y="185.382" width="20" height="148.618" fill="#8a4c16"/>
+<text x="534" y="115" font-size="16" font-weight="650" fill="#16304a" text-anchor="start">Summed circuit maximum depths</text>
+<line x1="534" y1="334" x2="870" y2="334" stroke="#d8e0e8"/>
+<text x="526" y="338" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">0</text>
+<line x1="534" y1="286.5" x2="870" y2="286.5" stroke="#d8e0e8"/>
+<text x="526" y="290.5" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">500</text>
+<line x1="534" y1="239" x2="870" y2="239" stroke="#d8e0e8"/>
+<text x="526" y="243" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">1,000</text>
+<line x1="534" y1="191.5" x2="870" y2="191.5" stroke="#d8e0e8"/>
+<text x="526" y="195.5" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">1,500</text>
+<line x1="534" y1="144" x2="870" y2="144" stroke="#d8e0e8"/>
+<text x="526" y="148" font-size="12" font-weight="400" fill="#16304a" text-anchor="end">2,000</text>
+<text x="562" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B0</text>
+<rect x="552" y="170.98" width="20" height="163.02" fill="#005d86"/>
+<text x="618" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B1</text>
+<rect x="608" y="170.98" width="20" height="163.02" fill="#005d86"/>
+<text x="674" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B2</text>
+<rect x="664" y="171.93" width="20" height="162.07" fill="#005d86"/>
+<text x="730" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B3</text>
+<rect x="707" y="193.02" width="20" height="140.98" fill="#005d86"/>
+<rect x="733" y="191.215" width="20" height="142.785" fill="#8a4c16"/>
+<text x="786" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B4</text>
+<rect x="763" y="172.69" width="20" height="161.31" fill="#005d86"/>
+<rect x="789" y="172.31" width="20" height="161.69" fill="#8a4c16"/>
+<text x="842" y="355" font-size="14" font-weight="600" fill="#16304a" text-anchor="middle">B5</text>
+<rect x="819" y="190.265" width="20" height="143.735" fill="#005d86"/>
+<rect x="845" y="189.98" width="20" height="144.02" fill="#8a4c16"/>
+</g>
+</svg>

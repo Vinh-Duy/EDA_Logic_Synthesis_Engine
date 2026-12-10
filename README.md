@@ -4,6 +4,10 @@ Technology-independent Boolean network optimization with SAT-based equivalence v
 
 The engine reads combinational circuits in a restricted ASCII AIGER format and applies deterministic passes to reduce reachable AND count or output depth while preserving the Boolean function. Logic synthesis uses such transformations to simplify digital circuits before mapping them to a technology library. An And-Inverter Graph (AIG) represents logic with two-input AND nodes and complemented edges. Its compact representation makes sharing explicit and provides a uniform target for rewriting. The verified drivers compare the exact input and output artifacts before releasing an optimized circuit.
 
+- **342/342** scored observations verified on **38 circuits across seven families**.
+- **4,900** audited candidate evaluations and **149** accepted transformations across both protocols.
+- **256** three-input Boolean functions covered by **900** retained replacement programs in separate library qualification.
+
 ## Architecture
 
 The native C++17 tools parse and serialize AIGs, evaluate assignments, collect graph metrics and construct candidate graphs. Python drivers orchestrate bounded search, independent verification and artifact publication.
@@ -12,12 +16,14 @@ The native C++17 tools parse and serialize AIGs, evaluate assignments, collect g
 flowchart TD
     A["Original ASCII AIGER artifact"] --> R["Parse into raw circuit (B0)"]
     R --> H["Structural hashing (B1)"]
+    R -->|"B0: original bytes"| C
+    H -->|"B1"| C
     H --> F["Boolean simplification and reachability cleanup (B2)"]
-    F --> C["Serialize candidate for selected arm"]
+    F -->|"B2"| C["Artifact for selected arm"]
     F --> B["Balancing (B3)"]
     F --> W["Cut rewriting (B4)"]
     F --> S["Combined scheduler (B5)"]
-    S --> T["Alternate balancing and rewriting"]
+    S --> T["Alternate balancing and rewriting under shared limits"]
     B --> C
     W --> C
     T --> C
@@ -40,28 +46,39 @@ flowchart TD
 
 B3–B5 independently construct the same compact B2 starting point. A trial is priced on the reachable circuit across all outputs, so existing shared logic can change its cost. No accepted move increases any output depth. A balance move strictly reduces total output depth with no increase in reachable AND count. A rewrite strictly reduces reachable AND count. The bounded search can return the unchanged incumbent.
 
+## Experimental evaluation
+
+The evaluation ran six default arms per circuit (228 observations) and three advanced arms per circuit with an eight-trial matched candidate ceiling (114 observations). The default advanced arms could evaluate up to 64 candidates. Both protocols include the two circuits above 512 compact B2 units, where the advanced arms returned verified B2. See the [benchmark protocol](experiments/PROTOCOL.md) and [scored export](experiments/results/observations.csv).
+
+| Arm | Default reachable ANDs | Default summed max depth | Matched reachable ANDs | Matched summed max depth |
+| --- | ---: | ---: | ---: | ---: |
+| B0 | 4,030 | 1,716 | — | — |
+| B1 | 3,954 | 1,716 | — | — |
+| B2 | 3,929 | 1,706 | — | — |
+| B3 | 3,927 | 1,484 | 3,929 | 1,503 |
+| B4 | 3,858 | 1,698 | 3,910 | 1,702 |
+| B5 | 3,860 | 1,513 | 3,911 | 1,516 |
+
+Summed maximum depth adds the maximum output depth of each circuit. Against default B2, B3 reduced this sum by **13.01%**, and B5 reduced it by **11.31%**. B5 also removed **69 reachable ANDs** (**1.76% pooled**) across 12 circuits and improved maximum depth on 11. The full-dataset median change was zero for both endpoints. These pooled percentages divide total reductions by total baseline counts. Averaging each circuit's percentage would give the circuits equal weight.
+
+![Default and matched-ceiling structural results](experiments/figures/structural-results.svg)
+
+B4 had the lowest reachable AND total under both protocols. B5 never beat B4 on reachable ANDs, and its depth losses against B3 included five reconvergent DAGs in each protocol. B5 versus B4 gave the following paired outcomes over 38 circuits per row.
+
+| Protocol | Endpoint | Wins | Ties | Losses |
+| --- | --- | ---: | ---: | ---: |
+| Default | Reachable ANDs | 0 | 36 | 2 |
+| Default | Maximum depth | 9 | 28 | 1 |
+| Matched ceiling | Reachable ANDs | 0 | 37 | 1 |
+| Matched ceiling | Maximum depth | 10 | 28 | 0 |
+
+See the [structural trade-off](experiments/figures/structural-tradeoffs.svg), [paired outcomes](experiments/figures/b5-paired-outcomes.svg) and [eligible-only comparisons](experiments/results/comparison-strata.csv). Reachable AND count and output depth measure graph structure before technology mapping.
+
 ## Formal verification
 
-Two circuits are equivalent if, for every assignment to their ordered inputs, every corresponding output bit agrees. The verifier snapshots both AAG operands, checks their supported profile and interface sizes, then audits the positional port mapping and all-output mismatch trigger in the Yosys miter. SAT at the mismatch trigger gives a candidate counterexample, which the independent native evaluator replays on both snapshots. UNSAT establishes equivalence under the qualified Yosys/MiniSAT encoding and toolchain trust assumptions. The flow produces no independently checked UNSAT certificate.
+The verifier snapshots the original and candidate, checks the supported interface and builds a Yosys SAT miter over all ordered outputs. SAT produces an input assignment for independent replay with the native evaluator. UNSAT establishes equivalence under the qualified Yosys/MiniSAT encoding and toolchain assumptions. The optimizer publishes only the exact verified bytes to a fresh path.
 
-A mismatch, unsupported input, timeout, operational error or changed artifact prevents verified publication. The production verifier uses the qualified YoWASP Yosys configuration. Z3 uses a separate encoding for qualification and selected cross-checks. The [result schema](docs/stage3/result-v1.schema.json) describes classification and evidence fields.
-
-## Qualification highlights
-
-- Independent evaluation covered the 900 retained three-input replacement programs and all 256 three-input Boolean functions. Packed truth-table checks exercised all six three-leaf permutations.
-- The native parser and graph tests exercised a 65,536-level chain. The optimization qualification compared native and ASan/UBSan runs and exercised structural and semantic mutations.
-- Qualification checked exact emitted artifacts and replayed witnesses for deliberately inequivalent pairs. The Stage 7R campaign runner also qualified a persistent dispatch halt after integrity or semantic incidents, including across restarts.
-
-### Engineering demonstrations
-
-| Fixture | Observed outcome |
-| --- | --- |
-| Four-input AND chain | B3 reduced depth from 3 to 2 with 3 reachable ANDs. |
-| Factoring | B4 reduced reachable ANDs from 3 to 2 at depth 2. |
-| Reuse of existing logic | B4 reduced reachable ANDs from 4 to 2. |
-| Factor with shared products | B4 retained 3 reachable ANDs because the factored candidate would have required 4. |
-
-These observations come from deterministic qualification fixtures. The [balance cases](stage5/accept_a.py) and [rewrite cases](stage5/accept_b.py) define their inputs. Reachable AND count and output depth are structural proxies. Physical power, performance and area require technology mapping and implementation.
+The primary workflow verified all 342 scored artifacts. Seven predeclared Z3 cross-checks and 45 exhaustive comparisons agreed with their primary verdicts. Equivalence applies to the specific operand pairs. The public evidence includes no independently checked UNSAT certificates. See the [verification methodology](experiments/VERIFICATION.md) and [result schema](docs/stage3/result-v1.schema.json).
 
 ## Getting started
 
@@ -112,6 +129,11 @@ feasibility=docs/stage0/feasibility
 python3 -B -m equivalence.portable verify "$feasibility/original.aag" "$feasibility/equivalent.aag"
 ```
 
+```sh
+# The deliberately faulty pair returns 1 after replaying the witness.
+python3 -B -m equivalence.portable verify "$feasibility/original.aag" "$feasibility/fault.aag"
+```
+
 The next commands use the baseline fixture for B2 and B5 and the qualification fixtures for B3 and B4. Use a fresh `run_dir` for each run because publication requires a new output path.
 
 ```sh
@@ -133,6 +155,18 @@ python3 -B -m equivalence.portable optimize b5 "$fixture" "$run_dir/b5-verified.
 
 The verifier exits with 0 for equivalent artifacts, 1 for a replayed difference and 2 for incompatible, inconclusive or operational outcomes. Each optimization command publishes only after verification of the exact candidate. Qualification and solver evidence goes to `build/portable-verification/` by default and can include local paths.
 
+## Reproduce experimental analysis
+
+From the repository root, regenerate the experimental tables and figures from the published data using Python 3.10 or newer.
+
+```sh
+out=$(mktemp -d)
+python3 -B experiments/reproduce_tables.py --output "$out/tables"
+python3 -B experiments/render_figures.py --tables "$out/tables" --output "$out/figures"
+```
+
+The package contains the exact evaluated input circuits and sanitized scored observations. The original host-bound execution and raw proof archive are retained privately. This workflow reads recorded observations. See the [reproduction guide and checksums](experiments/README.md).
+
 ## Repository structure
 
 ```text
@@ -144,15 +178,16 @@ stage6/         B5 scheduler and verified driver
 equivalence/    Yosys miter, result classification and witness replay
 tests/          Native tests, small AAG fixtures and Verilog references
 verification/   Core qualification code and independent reference checks
+experiments/    Evaluation inputs, scored data, figures and analysis
 docs/stage0/    Feasibility examples and their drivers
 docs/stage3/    Equivalence result schema
 ```
 
 ## Project status and limitations
 
-The core optimizer and formal verification have completed local engineering qualification within their documented scope. The Stage 7/7R benchmark infrastructure was qualified locally. The replacement campaign has 38 evaluation circuits in seven families, with 342 scheduled observations, all pending. There are zero scored attempts and zero scored results. The external baseline arm (EXT) did not qualify and is excluded. The frozen benchmark packages, host records and raw evidence are retained locally. This source subset cannot satisfy the full historical package manifests on its own.
+Implementation, experimental evaluation and model-assisted final technical review are complete within the documented scope. Public workflow qualification used one macOS x86-64 host with the YoWASP profile above. EXT remains `NOT_QUALIFIED`, so the study includes no external optimization baseline.
 
-The engine accepts dense, topologically numbered combinational ASCII AIGER with up to 4,096 inputs, 4,096 outputs and 65,536 AND definitions within an 8 MiB file limit. Latches, symbols, comments and binary AIGER are outside the parser profile. Advanced search is limited to 512 units, the sum of input count, output count and compact B2 AND count. It uses deterministic work limits and separate process deadlines. Three-leaf rewriting and conservative acceptance bound the moves the engine explores. Technology mapping, physical PPA and industrial-scale performance are outside the qualification scope.
+The engine accepts dense, topologically numbered combinational ASCII AIGER with up to 4,096 inputs, 4,096 outputs and 65,536 AND definitions within an 8 MiB file limit. Latches, symbols, comments and binary AIGER are outside the parser profile. Advanced search is capped at 512 units, counting inputs, outputs and compact B2 ANDs. The [threats to validity](experiments/LIMITATIONS.md) cover workload selection, bounded search, timing and verification assumptions.
 
 ## References
 

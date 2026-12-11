@@ -1,11 +1,11 @@
-#include "optimizer.hpp"
+#include "simplifier.hpp"
 
 #include <algorithm>
 #include <locale>
 #include <map>
 #include <sstream>
 
-namespace eda::stage4 {
+namespace eda::simplification {
 namespace {
 
 constexpr Literal false_literal = 0;
@@ -107,4 +107,4 @@ Simplification compact(const Simplification& source, const GraphMetrics& source_
     return result;
 }
 
-}  // namespace eda::stage4
+}  // namespace eda::simplification

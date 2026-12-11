@@ -2,7 +2,7 @@
 
 #include "hashed_aig.hpp"
 
-namespace eda::stage4 {
+namespace eda::simplification {
 
 struct Simplification {
     std::size_t inputs;
@@ -20,4 +20,4 @@ struct Simplification {
 Simplification simplify(const RawCircuit& b1, const GraphMetrics& b1_metrics);
 Simplification compact(const Simplification& source, const GraphMetrics& source_metrics);
 
-}  // namespace eda::stage4
+}  // namespace eda::simplification

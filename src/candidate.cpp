@@ -1,4 +1,4 @@
-#include "optimizer.hpp"
+#include "simplifier.hpp"
 
 #include <iostream>
 #include <string_view>
@@ -31,10 +31,10 @@ int main(int argc, char** argv) try {
     b1.check_invariants();
     const auto raw_stats = eda::analyze(raw);
     const auto b1_stats = eda::analyze(b1.graph());
-    const auto simplified = eda::stage4::simplify(b1.graph(), b1_stats);
+    const auto simplified = eda::simplification::simplify(b1.graph(), b1_stats);
     const auto pre = simplified.checked_graph();
     const auto pre_stats = eda::analyze(pre);
-    const auto compacted = eda::stage4::compact(simplified, pre_stats).checked_graph();
+    const auto compacted = eda::simplification::compact(simplified, pre_stats).checked_graph();
     const auto post_stats = eda::analyze(compacted);
     eda::save_new_aag(keep_dead ? pre : compacted, argv[2]);
 

@@ -1,5 +1,5 @@
 // Diagnostic kernel. Registers in a proposal are separate from destination IDs.
-#include "optimizer.hpp"
+#include "simplifier.hpp"
 
 #include <algorithm>
 #include <fstream>
@@ -17,7 +17,7 @@ void check(bool condition, const char* message) {
 }
 
 struct Arena {
-    stage4::Simplification graph;
+    simplification::Simplification graph;
     std::map<AndGate, Literal> index;
     std::size_t identities = 0;
 
@@ -100,7 +100,7 @@ void evaluate(const RawCircuit& src, std::istream& plan, const char* out) {
         }
     }
     const auto added = live.reachable_ands - (count-lost);
-    const auto compact = stage4::compact(arena.graph, live).checked_graph();
+    const auto compact = simplification::compact(arena.graph, live).checked_graph();
     const auto after = analyze(compact);
     check(compact.gates().size() == after.reachable_ands && after.reachable_ands == live.reachable_ands,
           "compaction changed reachable count");

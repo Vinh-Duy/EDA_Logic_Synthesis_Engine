@@ -231,7 +231,7 @@ public:
     explicit StagingDirectory(const std::filesystem::path& parent) {
         const auto nonce = std::chrono::steady_clock::now().time_since_epoch().count();
         for (unsigned attempt = 0; attempt < 100; ++attempt) {
-            path = parent / (".stage1-write-" + std::to_string(nonce) + "-" + std::to_string(attempt));
+            path = parent / (".aig-write-" + std::to_string(nonce) + "-" + std::to_string(attempt));
             file = path / "circuit.aag";
             std::error_code error;
             if (std::filesystem::create_directory(path, error)) return;

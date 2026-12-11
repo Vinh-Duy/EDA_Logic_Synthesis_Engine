@@ -2,7 +2,7 @@
 from collections import Counter
 import re
 
-from verification.common import load_json, require
+from .common import load_json, require
 
 SAT = 'SAT solving finished - model found:'
 UNSAT = 'SAT solving finished - no model found.'

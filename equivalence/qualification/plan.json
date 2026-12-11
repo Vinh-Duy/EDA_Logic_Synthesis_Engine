@@ -1,5 +1,0 @@
-{
-  "equivalent": ["b1-baseline","b1-wide","b1-constants","b1-sharing","b1-original","factored","renumber","single-identical","deep1536","unused255","random-31-reordered","random-97-reordered","random-193-reordered","random-337-reordered"],
-  "non_equivalent": ["stage0-fault","lose-output-phase","strip-key-phase","wrong-reuse","wide-phase-0","wide-phase-1","wide-phase-2","wide-phase-3","wide-phase-4","wide-phase-5","wide-phase-6","wide-phase-7","wide-phase-8","wide-phase-9","wide-phase-10","wide-phase-11","swap-high-inputs","swap-outputs","shared-edge","constant-change","rare24","random-31-phase","random-97-phase","random-193-phase","random-337-phase"],
-  "exhaustive_outside_bound": ["rare24","unused255"]
-}

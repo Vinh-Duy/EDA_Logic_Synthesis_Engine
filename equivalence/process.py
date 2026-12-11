@@ -7,7 +7,7 @@ import signal
 import subprocess
 import time
 
-from verification.common import json_file, require
+from .common import json_file, require
 
 STREAM_LIMIT = 2 << 20
 

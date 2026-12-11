@@ -11,13 +11,14 @@ import sys
 import tempfile
 from uuid import uuid4
 
-from verification.common import ROOT, json_file, load_json, require, resolve_tool, sha
+from .common import ROOT, json_file, load_json, require, resolve_tool, sha
 from .process import Outcome, Run, STREAM_LIMIT
 from . import yosys
 
 PROFILE_BYTES = 8 << 20
 NETLIST_BYTES = 24 << 20
-TOOL_RECORD = ROOT/'docs/stage2/evidence/run/tool-identities.json'
+TOOL_RECORD = None
+MARKER_PREFIX = 'VERIFY_COMPLETE_'
 NATIVE = ROOT/'build/aigtool'
 ARTIFACTS = ('original.aag', 'candidate.aag')
 FILE_LIMITER = ('import os,resource,sys; n=int(sys.argv[1]); '
@@ -74,7 +75,7 @@ def replay(run, native, bits, i, o, label='yosys'):
 
 
 def tool_identity(tool, native):
-    require(sha(TOOL_RECORD) == 'db7c3d7393bd48b7a956874098ceabbc301b5b8c88136e1c5d1b243569932192', 'changed tool qualification record')
+    require(TOOL_RECORD is not None, 'solver qualification required; run via equivalence.portable')
     trusted = load_json(TOOL_RECORD)
     entries = {'aigtool': {'path': str(native), 'sha256': sha(native)}}
     require(Path(tool).resolve() == Path(trusted['yosys']['path']).resolve(), 'unqualified Yosys path')
@@ -120,7 +121,7 @@ def decide(run, result, paths, native, timeout):
     require(re.fullmatch(r'Yosys 0\.71 \(git sha1 b4c586fd3, [^\n]+\)\n', version['stdout']) is not None,
             'unqualified Yosys version')
     result['version'] = version['stdout'].strip()
-    marker = 'STAGE3_COMPLETE_' + result['request_id']
+    marker = MARKER_PREFIX + result['request_id']
     program = yosys.script(i, o, timeout, marker).encode('ascii')
     (work/'check.ys').write_bytes(program)
     # The child applies the file cap before replacing itself with the solver.

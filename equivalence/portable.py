@@ -12,15 +12,15 @@ import tempfile
 from types import FunctionType, SimpleNamespace
 
 from equivalence import verify as frozen, yosys
+from equivalence.common import ROOT, json_file, load_json, require, sha
+from equivalence.oracles import exhaustive, z3_check
 from equivalence.process import Outcome, Run
-from equivalence.qualification.oracles import exhaustive, z3_check
-from stage4.optimize import checked_result, optimize as basic
-from stage5.optimize import optimize as advanced
-from stage6.optimize import optimize as combined
-from verification.common import ROOT, json_file, load_json, require, sha
+from optimizer.pipeline.advanced import optimize as advanced
+from optimizer.pipeline.combined import optimize as combined
+from optimizer.simplification import checked_result, optimize as basic
 
 PROFILE = 'eda.local-yowasp/1'
-FIXTURES = ROOT / 'docs/stage0/feasibility'
+FIXTURES = ROOT / 'examples'
 QUALIFICATION_FIXTURES = {
     'original': '8a31280911fbf5fa9ca352e390b5f70160fa16e152f92a72990a73808e11ee79',
     'equivalent': '7d191b1027b57ee5ac789702e9fc5c6549bbc97fbcc7401f78f2b95800dbe274',
@@ -64,8 +64,8 @@ def identities(paths):
 
 
 def bind(function, **bindings):
-    # Use a private globals dictionary for each borrowed function. This keeps
-    # the historical entry points and their normal module state untouched.
+    # Use a private globals dictionary for each borrowed function so module
+    # state stays isolated across qualified sessions.
     scoped = FunctionType(function.__code__, {**function.__globals__, **bindings},
                           function.__name__, function.__defaults__, function.__closure__)
     scoped.__kwdefaults__ = function.__kwdefaults__
@@ -137,7 +137,7 @@ class Session:
                         and truth['differing_rows'] == 1 and replay['differing_outputs'] == [2],
                         'qualification SAT witness differs')
             proc = load_json(proof / 'yosys.process.json')
-            marker = 'STAGE3_COMPLETE_' + result['request_id']
+            marker = frozen.MARKER_PREFIX + result['request_id']
             model = name == 'fault'
             # Challenge the real transcript with an adverse diagnostic and a
             # conflicting solver terminal, and check an outer watchdog outcome.

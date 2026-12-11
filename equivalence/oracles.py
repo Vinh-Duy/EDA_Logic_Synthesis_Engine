@@ -3,7 +3,7 @@ from itertools import product
 from pathlib import Path
 import re
 
-from equivalence.verify import Run, require, replay, sha
+from .verify import Run, require, replay, sha
 
 
 def truth_columns(data):

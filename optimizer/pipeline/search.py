@@ -1,4 +1,4 @@
-"""One bounded pass from a Stage 4 B2 file. All outputs here are diagnostic."""
+"""One bounded B3 or B4 pass from a compact B2 file. All outputs here are diagnostic."""
 from collections import Counter
 import argparse
 import json
@@ -6,16 +6,17 @@ from pathlib import Path
 import shutil
 from equivalence.process import Run
 from equivalence.verify import read_operand
-from verification.common import json_file, require, sha
-from . import balance, rewrite
-from .graph import Graph, policy
+from equivalence.common import json_file, require, sha
+from optimizer import balancing
+from optimizer.graph import Graph, policy
+from optimizer.rewriting import rewriter
 
 LIMITS = dict(graph_units=512, evaluations=64, work=100000, accepted=4, sweeps=4)
 
 
 def search(arm, source, output, kernel, work, limit):
     require(arm in ('b3','b4'), 'unavailable optimization arm')
-    generate = balance.proposals if arm == 'b3' else rewrite.proposals
+    generate = balancing.proposals if arm == 'b3' else rewriter.proposals
     require(0 <= limit <= LIMITS['evaluations'], 'evaluation limit outside qualified range')
     run = Run(work)
     current = source

@@ -1,7 +1,7 @@
 """Views of canonical artifacts produced by the native reader and B2 constructor."""
 from collections import Counter
 from dataclasses import dataclass
-from verification.common import require
+from equivalence.common import require
 
 
 class Graph:

@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from functools import lru_cache
 from itertools import permutations
-from verification.common import require
+from equivalence.common import require
 
 PER_FUNCTION = 4
 ZERO = (0, (0, 0))

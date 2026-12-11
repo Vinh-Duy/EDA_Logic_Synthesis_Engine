@@ -1,6 +1,6 @@
 """Bounded three-leaf cut rewriting on a single immutable graph generation."""
-from verification.common import require
-from .graph import Proposal
+from equivalence.common import require
+from optimizer.graph import Proposal
 from .library import library
 
 CUTS_PER_NODE = 8

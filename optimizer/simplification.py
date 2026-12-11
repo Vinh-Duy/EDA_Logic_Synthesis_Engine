@@ -1,4 +1,4 @@
-"""Construct a basic AIG, verify its exact bytes with Stage 3, and publish to a new path."""
+"""Construct a simplified compact AIG (B2), verify its exact bytes, and publish to a new path."""
 import argparse
 import json
 import os
@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from equivalence import verify as engine
 from equivalence.process import Outcome, Run
-from verification.common import ROOT, load_json, require, sha
+from equivalence.common import ROOT, load_json, require, sha
 
 STATUSES = frozenset(('EQUIVALENT', 'NON_EQUIVALENT', 'INTERFACE_MISMATCH', 'INVALID_INPUT',
                       'UNSUPPORTED', 'UNKNOWN', 'TIMEOUT', 'ERROR', 'SKIPPED', 'NOT_RUN'))
@@ -75,11 +75,11 @@ def optimize(original, output, *, build=ROOT/'build', evidence=None, timeout=10)
         builder, native = ((build / name).resolve() for name in ('aig-candidate', 'aigtool'))
         optimizer_digest = sha(builder)
         native_identity = dict(path=str(native), sha256=sha(native))
-        parent = Path(evidence) if evidence is not None else ROOT/'build/stage4-verification'
+        parent = Path(evidence) if evidence is not None else ROOT/'build/verification/simplification'
         parent.mkdir(parents=True, exist_ok=True)
         work = Path(tempfile.mkdtemp(prefix='optimize-', dir=parent)).resolve()
         result['evidence'] = str(work)
-        with tempfile.TemporaryDirectory(prefix='.eda-stage4-', dir=output.parent,
+        with tempfile.TemporaryDirectory(prefix='.eda-simplify-', dir=output.parent,
                                          ignore_cleanup_errors=True) as stage_dir:
             stage = Path(stage_dir)
             source, candidate = (stage / name for name in engine.ARTIFACTS)

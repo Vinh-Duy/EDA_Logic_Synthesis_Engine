@@ -10,8 +10,8 @@ from uuid import uuid4
 
 from equivalence import verify as engine
 from equivalence.process import Outcome, Run
-from stage4.optimize import checked_result
-from verification.common import ROOT, require, sha
+from equivalence.common import ROOT, require, sha
+from optimizer.simplification import checked_result
 from .scheduler import VERSION, Limits
 
 PROOF_FILES = frozenset((*engine.ARTIFACTS, 'check.ys', 'mapping.json', 'import.json', 'miter.json',
@@ -19,7 +19,7 @@ PROOF_FILES = frozenset((*engine.ARTIFACTS, 'check.ys', 'mapping.json', 'import.
                          'version.process.json', 'yosys.process.json'))
 
 
-def optimize(original, output, *, build=ROOT/'build', evidence=ROOT/'build/stage6-verification',
+def optimize(original, output, *, build=ROOT/'build', evidence=ROOT/'build/verification/combined',
              timeout=10, limits=Limits(), strategy=VERSION):
     nonce = uuid4().hex
     receipt = dict(schema='eda.combined-optimization/1', arm='b5', strategy=strategy, request_id=nonce,
@@ -47,7 +47,7 @@ def optimize(original, output, *, build=ROOT/'build', evidence=ROOT/'build/stage
         native, basic, kernel = [(Path(build)/name).resolve() for name in ('aigtool', 'aig-candidate', 'aig-trial')]
         tools = {str(p): sha(p) for p in (native, basic, kernel)}
         receipt['tools'] = tools
-        with tempfile.TemporaryDirectory(prefix='.eda-stage6-', dir=output.parent, ignore_cleanup_errors=True) as tmp:
+        with tempfile.TemporaryDirectory(prefix='.eda-combined-', dir=output.parent, ignore_cleanup_errors=True) as tmp:
             stage = Path(tmp)
             source, candidate = [stage/name for name in engine.ARTIFACTS]
             source.write_bytes(gold)
@@ -62,7 +62,7 @@ def optimize(original, output, *, build=ROOT/'build', evidence=ROOT/'build/stage
             b2.chmod(0o400)
             starting_digest = sha(b2)
             receipt.update(baseline=baseline, b2_sha256=starting_digest)
-            proc = run.process('search', [sys.executable, '-B', '-m', 'stage6.scheduler', b2, candidate, kernel,
+            proc = run.process('search', [sys.executable, '-B', '-m', 'optimizer.pipeline.scheduler', b2, candidate, kernel,
                                           work, json.dumps(asdict(limits), sort_keys=True)], 30,
                                {'PYTHONPATH': str(ROOT)})
             run.clean(proc)
@@ -85,7 +85,7 @@ def optimize(original, output, *, build=ROOT/'build', evidence=ROOT/'build/stage
                     all(sha(proof_dir/name) == proof['files'][name] for name in PROOF_FILES),
                     'incomplete or changed verification evidence')
             phase = 'PUBLICATION'
-            # Same immutable-buffer, same-directory, no-clobber link protocol as Stage 4.
+            # Same immutable-buffer, same-directory, no-clobber link protocol as B2.
             sealed = stage/'verified.aag'
             with sealed.open('xb') as stream:
                 stream.write(data)
@@ -114,7 +114,7 @@ def main():
     p.add_argument('output', type=Path)
     p.add_argument('--strategy', choices=[VERSION], default=VERSION)
     p.add_argument('--build', type=Path, default=ROOT/'build')
-    p.add_argument('--evidence', type=Path, default=ROOT/'build/stage6-verification')
+    p.add_argument('--evidence', type=Path, default=ROOT/'build/verification/combined')
     p.add_argument('--timeout', type=int, default=10)
     for key, default in asdict(Limits()).items():
         p.add_argument('--'+key.replace('_', '-'), type=int, default=default)

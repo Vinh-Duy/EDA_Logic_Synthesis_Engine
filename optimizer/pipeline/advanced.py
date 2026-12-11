@@ -9,12 +9,12 @@ from uuid import uuid4
 
 from equivalence import verify as engine
 from equivalence.process import Outcome, Run
-from stage4.optimize import checked_result
-from verification.common import ROOT, require, sha
+from equivalence.common import ROOT, require, sha
+from optimizer.simplification import checked_result
 from .search import LIMITS
 
 
-def optimize(arm, original, output, *, build=ROOT/'build', evidence=ROOT/'build/stage5-verification',
+def optimize(arm, original, output, *, build=ROOT/'build', evidence=ROOT/'build/verification/advanced',
              timeout=10, evaluations=LIMITS['evaluations']):
     nonce = uuid4().hex
     receipt = dict(schema='eda.advanced-optimization/1', request_id=nonce, arm=arm,
@@ -40,7 +40,7 @@ def optimize(arm, original, output, *, build=ROOT/'build', evidence=ROOT/'build/
         native, basic, kernel = [(Path(build)/name).resolve() for name in ('aigtool', 'aig-candidate', 'aig-trial')]
         identities = {p: sha(p) for p in (native, basic, kernel)}
         receipt['tools'] = {str(p): digest for p, digest in identities.items()}
-        with tempfile.TemporaryDirectory(prefix='.eda-stage5-', dir=output.parent, ignore_cleanup_errors=True) as tmp:
+        with tempfile.TemporaryDirectory(prefix='.eda-advanced-', dir=output.parent, ignore_cleanup_errors=True) as tmp:
             stage = Path(tmp)
             source, candidate = [stage/name for name in engine.ARTIFACTS]
             source.write_bytes(gold)
@@ -55,7 +55,7 @@ def optimize(arm, original, output, *, build=ROOT/'build', evidence=ROOT/'build/
             receipt['baseline'] = metrics
             b2.chmod(0o400)
             starting_digest = sha(b2)
-            proc = run.process('search', [sys.executable, '-B', '-m', 'stage5.search', arm, b2, candidate,
+            proc = run.process('search', [sys.executable, '-B', '-m', 'optimizer.pipeline.search', arm, b2, candidate,
                                          kernel, work, str(evaluations)], 30, {'PYTHONPATH': str(ROOT)})
             run.clean(proc)
             report = json.loads(proc['stdout'])
@@ -94,7 +94,7 @@ def main():
     p.add_argument('original', type=Path)
     p.add_argument('output', type=Path)
     p.add_argument('--build', type=Path, default=ROOT/'build')
-    p.add_argument('--evidence', type=Path, default=ROOT/'build/stage5-verification')
+    p.add_argument('--evidence', type=Path, default=ROOT/'build/verification/advanced')
     p.add_argument('--timeout', type=int, default=10)
     p.add_argument('--evaluations', type=int, default=LIMITS['evaluations'])
     receipt = optimize(**vars(p.parse_args()))

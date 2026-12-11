@@ -5,12 +5,13 @@ from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
 
+from equivalence.common import json_file, require, sha
 from equivalence.process import Run
 from equivalence.verify import digest, read_operand
-from stage5 import balance, rewrite
-from stage5.graph import Graph, policy
-from stage5.library import library
-from verification.common import json_file, require, sha
+from optimizer import balancing
+from optimizer.graph import Graph, policy
+from optimizer.rewriting import rewriter
+from optimizer.rewriting.library import library
 
 VERSION = 'alternating-v1'
 ORDER = ('balance', 'rewrite')
@@ -48,7 +49,7 @@ def compact(data):
 def proposals(kind, g, counts, remaining_pairs, libraries):
     if kind == 'balance':
         last = g.n + g.a + 1
-        for plan in balance.proposals(g, counts):
+        for plan in balancing.proposals(g, counts):
             counts['roots_examined'] += last - plan.root
             last = plan.root
             yield plan
@@ -57,18 +58,18 @@ def proposals(kind, g, counts, remaining_pairs, libraries):
 
     # Admit the entire qualified cut-table operation before entering it.
     # Each of the two fanins has at most CUTS_PER_NODE cuts.
-    reserve = g.a * rewrite.CUTS_PER_NODE ** 2
+    reserve = g.a * rewriter.CUTS_PER_NODE ** 2
     counts['cut_pair_reservation'] = reserve
     if reserve > remaining_pairs:
         raise Exhausted('cut_pairs')
-    cuts = rewrite.cut_sets(g, counts)
+    cuts = rewriter.cut_sets(g, counts)
     counts['cut_tables'] += 1
     counts['cut_pairs'] += sum(len(cuts[a >> 1]) * len(cuts[b >> 1]) for a, b in g.gates.values())
     counts['retained_cuts'] += sum(len(cuts[node]) for node in g.gates)
     for root in reversed(g.gates):
         counts['roots_examined'] += 1
         for leaves in cuts[root][1:]:
-            table = rewrite.truth(g, root, leaves)
+            table = rewriter.truth(g, root, leaves)
             counts['cut_functions'] += 1
             width = len(leaves)
             if width not in libraries:
@@ -76,7 +77,7 @@ def proposals(kind, g, counts, remaining_pairs, libraries):
                 libraries[width] = library.__wrapped__(width)
                 counts[f'library_build_width_{width}'] += 1
             for program in libraries[width][table]:
-                yield rewrite.instantiate(root, leaves, table, program)
+                yield rewriter.instantiate(root, leaves, table, program)
 
 
 class Search:

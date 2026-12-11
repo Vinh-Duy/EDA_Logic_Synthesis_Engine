@@ -7,7 +7,7 @@ import resource
 import sys
 from time import monotonic
 from .scheduler import Limits, Search
-from verification.common import json_file
+from equivalence.common import json_file
 
 
 def main():

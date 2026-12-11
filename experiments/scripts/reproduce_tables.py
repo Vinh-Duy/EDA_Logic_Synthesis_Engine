@@ -12,7 +12,7 @@ from statistics import median
 from generators import VERSION, generate, parameters
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CAPS = {
     "A": {"b0": None, "b1": None, "b2": None, "b3": 64, "b4": 64, "b5": 64},
     "B": {"b3": 8, "b4": 8, "b5": 8},

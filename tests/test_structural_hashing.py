@@ -1,4 +1,4 @@
-"""Stage 2 binary-level controls. Uses Stage 1's independently generated truth columns."""
+"""CLI regression tests for structural hashing, idempotence, and scale caps."""
 import argparse
 import json
 from pathlib import Path
@@ -9,10 +9,10 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 import subprocess
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from check import FIX, Runner, aag, assignments, generated, require
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_aig_cli import FIX, Runner, aag, assignments, generated, require
 
-SHARING = Path(__file__).with_name('sharing.aag')
+SHARING = FIX / 'sharing.aag'
 ROWS = ('01000110100000101', '01001010000000101', '01010001100000101', '10100001011001100')
 SEEDS = (17, 71, 113, 179, 223, 257, 313, 383, 431, 487, 541, 599, 613, 641, 677)
 
@@ -69,7 +69,7 @@ def check(run):
         results = [f.result() for f in pending]
     require(sorted(p.returncode for p in results) == [0,6] and race.read_bytes() == target.read_bytes()
             and source.read_bytes() == initial and old.read_bytes() == b'keep' and alias.is_symlink()
-            and not missing.exists() and not list(run.path.glob('.stage1-write-*')), 'publication contract')
+            and not missing.exists() and not list(run.path.glob('.aig-write-*')), 'publication contract')
     run.passed('publication-and-invalid-id')
 
     for seed in SEEDS:
@@ -117,7 +117,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('binary', type=Path)
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory(prefix='eda-stage2-tests-') as work:
+    with tempfile.TemporaryDirectory(prefix='aig-hashing-tests-') as work:
         runner = Runner(args.binary.resolve(), Path(work))
         check(runner)
-        print(json.dumps({'checks':runner.results, 'group':'stage2-cli'}, sort_keys=True))
+        print(json.dumps({'checks':runner.results, 'group':'structural-hashing-cli'}, sort_keys=True))

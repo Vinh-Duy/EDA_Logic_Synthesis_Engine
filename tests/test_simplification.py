@@ -1,11 +1,14 @@
-"""Independent graph checks and bounded deterministic fixtures for Stage 4."""
+"""Independent graph checks and deterministic fixtures for B2 Boolean simplification."""
+import argparse
 from itertools import product
 import json
+from pathlib import Path
 import random
+import tempfile
 
+from equivalence.common import ROOT, require
+from equivalence.oracles import exhaustive
 from equivalence.process import Run
-from equivalence.qualification.oracles import exhaustive
-from verification.common import require
 
 
 def aag(n, outputs, gates=()):
@@ -223,3 +226,24 @@ def graph_cases(folder, builder, verifier):
         require((x and True) == x and (True and x) == x, 'R2 truth')
         require((x and x) == x and (x and not x) is False and (not x and x) is False, 'R3/R4 truth')
     return rows
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--build', type=Path, default=ROOT / 'build')
+    parser.add_argument('--suffix', default='', help='optional binary suffix such as -san')
+    args = parser.parse_args()
+    build = args.build.resolve()
+    builder = build / ('aig-candidate' + args.suffix)
+    verifier = build / ('aigtool' + args.suffix)
+    with tempfile.TemporaryDirectory(prefix='aig-simplify-tests-') as tmp:
+        rows = graph_cases(Path(tmp) / 'cases', builder, verifier)
+    print(json.dumps({
+        'group': 'simplification',
+        'cases': len(rows),
+        'exhaustive_pairs': sum(len(r['truth']) for r in rows.values()),
+    }, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()

@@ -1,4 +1,4 @@
-"""Stage 1 CLI tests with independent fixtures and bounded deterministic generation."""
+"""CLI regression tests for AIGER parsing, evaluation, and atomic serialization."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import itertools
@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / 'tests' / 'fixtures'
-OLD = ROOT / 'docs' / 'stage0' / 'feasibility'
+EXAMPLES = ROOT / 'examples'
 BASE_ROWS = ('0001000', '0001000', '0011000', '0011000',
              '0101000', '0101000', '0111000', '0111000',
              '1011101', '1011101', '1011101', '1011101',
@@ -142,7 +142,7 @@ def parser(run):
 def semantic(run):
     for path, width, rows in ((FIX / 'baseline.aag', 4, BASE_ROWS),
                               (FIX / 'constants.aag', 0, ('0101',)),
-                              (OLD / 'original.aag', 3, ('0101','0101','0001','0001','0101','1101','1001','1001'))):
+                              (EXAMPLES / 'original.aag', 3, ('0101','0101','0001','0001','0101','1101','1001','1001'))):
         domain = assignments(width)
         require(len(rows) == len(domain), f'{path}: incomplete independent truth table')
         for bits, output in zip(domain, rows):
@@ -210,7 +210,7 @@ def generated(seed):
 def roundtrip(run):
     target = run.path / 'out.aag'
     repeated = run.path / 'repeated.aag'
-    for source in (FIX / 'baseline.aag', FIX / 'constants.aag', FIX / 'wide.aag', OLD / 'original.aag'):
+    for source in (FIX / 'baseline.aag', FIX / 'constants.aag', FIX / 'wide.aag', EXAMPLES / 'original.aag'):
         run.cli('serialize', source, target)
         run.cli('serialize', source, repeated)
         require(source.read_bytes() == target.read_bytes() == repeated.read_bytes(), f'{source}: unstable bytes')
@@ -234,7 +234,7 @@ def roundtrip(run):
     marker = blocked / 'keep'
     marker.write_text('existing')
     run.cli('serialize', FIX / 'baseline.aag', blocked, code=6, diagnostic='[publish]')
-    require(marker.read_text() == 'existing' and not list(run.path.glob('.stage1-write-*')),
+    require(marker.read_text() == 'existing' and not list(run.path.glob('.aig-write-*')),
             'publish failure damaged destination or leaked staging')
     run.passed('transaction-failure')
 
@@ -244,7 +244,7 @@ def roundtrip(run):
         for result in futures:
             result.result()
     require(target.read_bytes() in [path.read_bytes() for path in sources] and
-            not list(run.path.glob('.stage1-write-*')), 'concurrent writers left a mixed or staged artifact')
+            not list(run.path.glob('.aig-write-*')), 'concurrent writers left a mixed or staged artifact')
     run.passed('concurrent-publication')
 
     seeds = [17, 71, 113, 179, 223, 257, 313, 383, 431, 487, 541, 599, 613, 641, 677]
@@ -271,7 +271,7 @@ def main():
     parser_args.add_argument('binary', type=Path)
     parser_args.add_argument('groups', nargs='+', choices=('parser', 'semantic', 'roundtrip'))
     args = parser_args.parse_args()
-    with tempfile.TemporaryDirectory(prefix='stage1-tests-') as work:
+    with tempfile.TemporaryDirectory(prefix='aig-cli-tests-') as work:
         runner = Runner(args.binary.resolve(), Path(work))
         for name in args.groups:
             runner.results = []
